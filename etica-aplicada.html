@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Ética Aplicada — LogosAcademy</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Raleway:wght@300;400;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg-deep:    #050a14;
+      --bg-mid:     #0b1628;
+      --accent:     #00c9a7;
+      --accent2:    #0077ff;
+      --text:       #e8edf5;
+      --muted:      #7a8ba0;
+      --glass-bg:   rgba(255,255,255,0.05);
+      --glass-border: rgba(255,255,255,0.12);
+      --glow:       0 0 30px rgba(0,201,167,0.25);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Raleway', sans-serif;
+      background: var(--bg-deep);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed; inset: 0; z-index: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 20% 10%, rgba(0,119,255,0.18) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 50% at 80% 80%, rgba(0,201,167,0.15) 0%, transparent 60%),
+        radial-gradient(ellipse 40% 40% at 50% 40%, rgba(0,50,120,0.2) 0%, transparent 70%);
+      animation: bgPulse 10s ease-in-out infinite alternate;
+      pointer-events: none;
+    }
+    @keyframes bgPulse {
+      0%  { opacity: 0.8; transform: scale(1); }
+      100%{ opacity: 1;   transform: scale(1.04); }
+    }
+
+    .particles { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+    .particle {
+      position: absolute; width: 2px; height: 2px;
+      background: var(--accent); border-radius: 50%; opacity: 0;
+      animation: float linear infinite;
+    }
+    @keyframes float {
+      0%   { transform: translateY(100vh) translateX(0); opacity: 0; }
+      10%  { opacity: 0.6; }
+      90%  { opacity: 0.3; }
+      100% { transform: translateY(-10vh) translateX(40px); opacity: 0; }
+    }
+
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 3rem; height: 68px;
+      background: rgba(5,10,20,0.7);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--glass-border);
+    }
+    .nav-logo {
+      font-family: 'Cinzel', serif; font-size: 1.3rem; font-weight: 900;
+      letter-spacing: 0.06em;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+      text-decoration: none;
+    }
+    .nav-back {
+      display: flex; align-items: center; gap: 0.5rem;
+      text-decoration: none; color: var(--muted);
+      font-size: 0.85rem; font-weight: 600; letter-spacing: 0.08em;
+      text-transform: uppercase; transition: color 0.25s;
+    }
+    .nav-back:hover { color: var(--accent); }
+    .nav-back svg { width: 16px; height: 16px; }
+
+    .breadcrumb {
+      position: relative; z-index: 1;
+      padding: 5.5rem 3rem 0;
+      display: flex; align-items: center; gap: 0.5rem;
+      font-size: 0.78rem; color: var(--muted); letter-spacing: 0.06em;
+    }
+    .breadcrumb a { color: var(--muted); text-decoration: none; transition: color 0.2s; }
+    .breadcrumb a:hover { color: var(--accent); }
+    .breadcrumb span { color: var(--accent); }
+
+    .course-hero {
+      position: relative; z-index: 1;
+      padding: 2.5rem 3rem 4rem;
+      max-width: 1100px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 360px; gap: 3rem; align-items: start;
+    }
+    @media (max-width: 820px) {
+      .course-hero { grid-template-columns: 1fr; padding: 2rem 1.5rem 3rem; }
+      nav { padding: 0 1.5rem; }
+      .breadcrumb { padding: 5.5rem 1.5rem 0; }
+    }
+
+    .course-badge {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.3rem 0.9rem; border: 1px solid rgba(0,201,167,0.3);
+      border-radius: 999px; background: rgba(0,201,167,0.08);
+      font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 1.2rem;
+      animation: fadeIn 0.6s ease both;
+    }
+    .course-title {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      font-weight: 900; line-height: 1.15; letter-spacing: -0.01em;
+      margin-bottom: 1rem;
+      animation: fadeIn 0.7s 0.1s ease both;
+    }
+    .course-title span {
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+    .course-desc {
+      font-size: 1rem; color: var(--muted); line-height: 1.85;
+      margin-bottom: 1.8rem; max-width: 580px;
+      animation: fadeIn 0.7s 0.2s ease both;
+    }
+    .course-meta {
+      display: flex; flex-wrap: wrap; gap: 1rem; margin-bottom: 2rem;
+      animation: fadeIn 0.7s 0.25s ease both;
+    }
+    .meta-item {
+      display: flex; align-items: center; gap: 0.45rem;
+      font-size: 0.82rem; color: var(--muted);
+    }
+    .meta-item strong { color: var(--text); }
+    .meta-dot { width: 4px; height: 4px; border-radius: 50%; background: var(--accent); }
+
+    .btn-primary {
+      padding: 0.8rem 2.2rem;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      border: none; border-radius: 8px; color: #fff;
+      font-family: 'Raleway', sans-serif; font-weight: 700; font-size: 0.9rem;
+      letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer;
+      box-shadow: 0 4px 24px rgba(0,201,167,0.35);
+      transition: transform 0.2s, box-shadow 0.2s;
+      display: inline-block; text-decoration: none;
+      animation: fadeIn 0.7s 0.3s ease both;
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(0,201,167,0.5); }
+
+    .course-sidebar {
+      background: var(--glass-bg); border: 1px solid var(--glass-border);
+      border-radius: 24px; backdrop-filter: blur(16px);
+      padding: 2rem 1.8rem; position: sticky; top: 88px;
+      animation: fadeIn 0.8s 0.2s ease both;
+    }
+    .sidebar-icon {
+      font-size: 3.5rem; text-align: center; margin-bottom: 1.2rem;
+      animation: pulse 3s ease-in-out infinite;
+    }
+    @keyframes pulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.08)} }
+    .sidebar-title { font-family: 'Cinzel', serif; font-size: 1rem; font-weight: 700; margin-bottom: 0.4rem; text-align: center; }
+    .sidebar-sub { font-size: 0.8rem; color: var(--muted); text-align: center; margin-bottom: 1.5rem; }
+    .sidebar-list { list-style: none; display: flex; flex-direction: column; gap: 0.7rem; margin-bottom: 1.5rem; }
+    .sidebar-list li {
+      display: flex; align-items: center; gap: 0.6rem;
+      font-size: 0.83rem; color: var(--muted);
+    }
+    .sidebar-list li strong { color: var(--text); }
+    .sidebar-list li::before { content: '✓'; color: var(--accent); font-weight: 700; flex-shrink: 0; }
+    .sidebar-free {
+      text-align: center; font-size: 0.75rem; color: var(--muted);
+      letter-spacing: 0.08em; text-transform: uppercase;
+      padding-top: 1rem; border-top: 1px solid var(--glass-border);
+    }
+    .sidebar-free strong { color: var(--accent); }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .divider {
+      position: relative; z-index: 1;
+      max-width: 1100px; margin: 0 auto;
+      border: none; border-top: 1px solid var(--glass-border);
+    }
+
+    .course-content {
+      position: relative; z-index: 1;
+      max-width: 1100px; margin: 0 auto;
+      padding: 3.5rem 3rem 5rem;
+      display: grid; grid-template-columns: 1fr 360px; gap: 3rem;
+    }
+    @media (max-width: 820px) {
+      .course-content { grid-template-columns: 1fr; padding: 2.5rem 1.5rem 4rem; }
+    }
+
+    .syllabus-title {
+      font-family: 'Cinzel', serif; font-size: 1.4rem; font-weight: 700;
+      margin-bottom: 0.4rem;
+    }
+    .syllabus-sub { color: var(--muted); font-size: 0.88rem; margin-bottom: 2rem; }
+
+    .module {
+      margin-bottom: 1.2rem;
+      border: 1px solid var(--glass-border);
+      border-radius: 16px; overflow: hidden;
+      background: var(--glass-bg); backdrop-filter: blur(12px);
+      transition: border-color 0.25s;
+    }
+    .module:hover { border-color: rgba(0,201,167,0.3); }
+    .module-header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.1rem 1.4rem; cursor: pointer; user-select: none;
+    }
+    .module-header-left { display: flex; align-items: center; gap: 0.9rem; }
+    .module-num {
+      font-family: 'Cinzel', serif; font-size: 0.75rem; font-weight: 700;
+      color: var(--accent); letter-spacing: 0.1em;
+      background: rgba(0,201,167,0.1); border: 1px solid rgba(0,201,167,0.25);
+      border-radius: 6px; padding: 0.15rem 0.5rem;
+    }
+    .module-name { font-weight: 700; font-size: 0.95rem; }
+    .module-lessons { font-size: 0.76rem; color: var(--muted); }
+    .module-chevron { transition: transform 0.3s; color: var(--muted); font-size: 0.85rem; flex-shrink: 0; }
+    .module.open .module-chevron { transform: rotate(180deg); color: var(--accent); }
+    .module-body { display: none; border-top: 1px solid var(--glass-border); }
+    .module.open .module-body { display: block; }
+
+    .lesson-item {
+      display: flex; align-items: center; gap: 0.85rem;
+      padding: 0.75rem 1.4rem;
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+      cursor: pointer; transition: background 0.2s;
+    }
+    .lesson-item:last-child { border-bottom: none; }
+    .lesson-item:hover { background: rgba(0,201,167,0.05); }
+    .lesson-icon { font-size: 1rem; flex-shrink: 0; }
+    .lesson-name { font-size: 0.85rem; flex: 1; }
+    .lesson-dur { font-size: 0.75rem; color: var(--muted); flex-shrink: 0; }
+    .lesson-free {
+      font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--accent); background: rgba(0,201,167,0.1);
+      border: 1px solid rgba(0,201,167,0.25); border-radius: 4px;
+      padding: 0.1rem 0.4rem; flex-shrink: 0;
+    }
+
+    /* DILEMAS */
+    .dilemmas-title {
+      font-family: 'Cinzel', serif; font-size: 1.4rem; font-weight: 700;
+      margin-bottom: 0.4rem; margin-top: 3rem;
+    }
+    .dilemmas-sub { color: var(--muted); font-size: 0.88rem; margin-bottom: 2rem; }
+    .dilemma-grid { display: flex; flex-direction: column; gap: 1rem; }
+    .dilemma-card {
+      background: var(--glass-bg); border: 1px solid var(--glass-border);
+      border-radius: 14px; padding: 1.2rem 1.4rem;
+      display: flex; align-items: flex-start; gap: 1rem;
+      transition: border-color 0.25s, transform 0.25s;
+      backdrop-filter: blur(12px);
+    }
+    .dilemma-card:hover { border-color: rgba(0,201,167,0.35); transform: translateX(4px); }
+    .dilemma-emoji { font-size: 1.8rem; flex-shrink: 0; line-height: 1; }
+    .dilemma-title { font-weight: 700; font-size: 0.9rem; margin-bottom: 0.25rem; }
+    .dilemma-desc { font-size: 0.79rem; color: var(--muted); line-height: 1.6; }
+
+    /* SIDE */
+    .side-section { margin-bottom: 2rem; }
+    .side-section-title {
+      font-family: 'Cinzel', serif; font-size: 0.95rem; font-weight: 700;
+      margin-bottom: 1rem; color: var(--text);
+    }
+    .skills-list { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .skill-tag {
+      padding: 0.3rem 0.8rem; border-radius: 999px;
+      background: rgba(0,119,255,0.1); border: 1px solid rgba(0,119,255,0.25);
+      color: #60a0ff; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.07em;
+    }
+    .resource-item {
+      display: flex; align-items: center; gap: 0.7rem;
+      padding: 0.6rem 0; border-bottom: 1px solid rgba(255,255,255,0.05);
+      font-size: 0.83rem;
+    }
+    .resource-item:last-child { border-bottom: none; }
+    .resource-icon { font-size: 1.1rem; flex-shrink: 0; }
+    .resource-name { flex: 1; }
+    .resource-type { font-size: 0.72rem; color: var(--muted); }
+
+    .progress-bar-wrap {
+      background: rgba(255,255,255,0.07); border-radius: 999px;
+      height: 6px; overflow: hidden; margin-top: 0.4rem;
+    }
+    .progress-bar {
+      height: 100%; border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      width: 0%; animation: grow 1.5s 0.5s ease forwards;
+    }
+    @keyframes grow { to { width: var(--target); } }
+
+    footer {
+      position: relative; z-index: 1; text-align: center;
+      padding: 2rem; border-top: 1px solid var(--glass-border);
+      color: var(--muted); font-size: 0.8rem; letter-spacing: 0.06em;
+    }
+    footer span { color: var(--accent); font-weight: 700; }
+
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg-deep); }
+    ::-webkit-scrollbar-thumb { background: rgba(0,201,167,0.4); border-radius: 3px; }
+  </style>
+</head>
+<body>
+
+  <div class="particles" id="particles"></div>
+
+  <nav>
+    <a href="academia-5.html" class="nav-logo">LogosAcademy</a>
+    <a href="academia-5.html" class="nav-back">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M10 12L6 8l4-4"/>
+      </svg>
+      Volver a cursos
+    </a>
+  </nav>
+
+  <div class="breadcrumb">
+    <a href="academia-5.html">Inicio</a>
+    &nbsp;/&nbsp;
+    <a href="academia-5.html#cursos">Cursos</a>
+    &nbsp;/&nbsp;
+    <span>Ética Aplicada</span>
+  </div>
+
+  <div class="course-hero">
+    <div class="course-hero-left">
+      <div class="course-badge">⚖️ Intermedio · Ética contemporánea</div>
+      <h1 class="course-title">Ética <span>Aplicada</span></h1>
+      <p class="course-desc">
+        ¿La inteligencia artificial puede tomar decisiones morales? ¿Quién es responsable cuando un algoritmo discrimina?
+        Estudia los dilemas éticos más urgentes de nuestro tiempo: IA, bioética, medio ambiente y derechos humanos,
+        con herramientas filosóficas reales para pensar con claridad.
+      </p>
+      <div class="course-meta">
+        <div class="meta-item"><span>📚</span><strong>28 lecciones</strong></div>
+        <div class="meta-dot"></div>
+        <div class="meta-item"><span>⏱️</span><strong>~7 horas</strong> de contenido</div>
+        <div class="meta-dot"></div>
+        <div class="meta-item"><span>🌐</span>Español</div>
+        <div class="meta-dot"></div>
+        <div class="meta-item"><span>📅</span>A tu ritmo</div>
+      </div>
+      <a href="#modulos" class="btn-primary">Comenzar curso</a>
+    </div>
+
+    <div class="course-sidebar">
+      <div class="sidebar-icon">⚖️</div>
+      <div class="sidebar-title">Ética Aplicada</div>
+      <div class="sidebar-sub">Dilemas morales contemporáneos — completamente gratis</div>
+      <ul class="sidebar-list">
+        <li><strong>28 lecciones</strong> en video y texto</li>
+        <li>7 áreas temáticas contemporáneas</li>
+        <li>Casos de estudio reales</li>
+        <li>Herramientas de análisis moral</li>
+        <li>Certificado de finalización</li>
+        <li>Acceso de por vida</li>
+      </ul>
+      <a href="#modulos" class="btn-primary" style="display:block;text-align:center;margin-bottom:1rem;">Empezar ahora</a>
+      <div class="sidebar-free">Curso <strong>100% gratuito</strong> — sin registro requerido</div>
+    </div>
+  </div>
+
+  <hr class="divider" />
+
+  <div class="course-content" id="modulos">
+    <div>
+      <h2 class="syllabus-title">Contenido del curso</h2>
+      <p class="syllabus-sub">7 módulos · 28 lecciones · aprende a tu propio ritmo</p>
+
+      <!-- M01 -->
+      <div class="module open">
+        <div class="module-header" onclick="toggleModule(this)">
+          <div class="module-header-left">
+            <span class="module-num">M01</span>
+            <div>
+              <div class="module-name">¿Qué es la Ética Aplicada?</div>
+              <div class="module-lessons">3 lecciones · 35 min</div>
+            </div>
+          </div>
+          <span class="module-chevron">▼</span>
+        </div>
+        <div class="module-body">
+          <div class="lesson-item"><span class="lesson-icon">▶️</span><span class="lesson-name">De la ética teórica a los problemas reales</span><span class="lesson-free">Gratis</span><span class="lesson-dur">12 min</span></div>
+          <div class="lesson-item"><span class="lesson-icon">▶️</span><span class="lesson-name">Herramientas: utilitarismo, deontología y virtud</span><span class="lesson-free">Gratis</span><span class="lesson-dur">13 min</span></div>
+          <div class="lesson-item"><span class="lesson-icon">✏️</span><span class="lesson-name">Caso introductorio: el dilema del tranvía</span><span class="lesson-dur">Actividad</span></div>
+        </div>
+      </div>
+
+      <!-- M02 -->
+      <div class="module">
+        <div class="module-header" onclick="toggleModule(this)">
+          <div class="module-header-left">
+            <span class="module-num">M02</span>
+            <div>
+              <div class="module-name">Ética de la Inteligencia Artificial</div>
+              <div class="module-lessons">5 lecciones · 65 min</div>
+            </div>
+          </div>
+          <span class="module-chevron">▼</span>
+        </div>
+        <div class="module-body">
+          <div class="lesson-item"><span class="lesson-icon">▶️</span><span class="lesson-name">¿Pueden las máquinas tomar decisiones morales?</span><span class="lesson-dur">14 min</span></div>
+          <div class="lesson-item"><span class="lesson-icon">▶️</span><span class="lesson-name">Sesgo algorítmico y discriminación automatizada</span><span class="lesson-dur">15 min</span></div>
+          <div class="lesson-item"><span class="lesson-icon">▶️</span><span class="lesson-name">El problema del coche autónomo: ¿a quién salva?</span><span class="lesson-dur">13 min</span></div>
+          <div class="lesson-item"><span class="lesson-icon">▶️</span><span class="lesson-name">IA generativa, deepfakes y la verdad</span><span class="lesson-dur">14 min</span></div>
+          <div class="lesson-item"><span class="lesson-icon">✏️</span><span class="lesson-name">Debate: ¿Quién es responsable — el algoritmo o el programador?</span><span class="lesson-dur">Debate</span></div>
+        </div>
+      </div>
+
+      <!-- M03 -->
+      <div class="module">
+        <div class="module-header" onclick="toggleModule(this)">
+          <div class="module-header-left">
+            <span class="module-num">M03</span>
+            <div>
+              <div class="module-name">Bioética: vida, muerte y tecnología médica</div>
+              <div class="module-lessons">4 lecciones · 55 min</div>
+            </div>
+          </div>
+          <span class="module-chevron">▼</span>
+        </div>
+        <div class="module-body">
+          <div class="lesson-item"><span class="lesson-icon">▶️</span><span class="lesson-name">Eutanasia y muerte digna: argumentos a favor y en contra</span><span class="lesson-dur">15 min</span></div>
+          <div class="lesson-item"><span class="lesson-icon">▶️</span><span class="lesson-name">Edición genética (CRISPR): ¿diseñar humanos?</span><span class="lesson-dur">14 min</span></div>
+          <div class="lesson-item"><span class="lesson-icon">▶️</span><span class="lesson-name">Distribución de recursos médicos escasos</span><span class="lesson-dur">13 min</span></div>
+          <div class="lesson-item"><span class="lesson-icon">📄</span><span class="lesson-name">Caso real: los bebés modificados genéticamente de He Jiankui</span><span class="lesson-dur">Lectura</span></div>
+        </div>
+      </div>
+
+      <!-- M04 -->
+      <div class="module">
+        <div class="module-header" onclick="toggleModule(this)">
+          <div class="module-header-left">
+            <span class="module-num">M04</span>
+            <div>
+              <div class="module-name">Ética Medioambiental</div>
+              <div class="module-lessons">4 lecciones · 50 min</div>
+            </div>
+          </div>
+          <span class="module-chevron">▼</span>
+        </div>
+        <div class="module-body">
+          <div class="lesson-item"><span class="lesson-icon">▶️</span><span class="lesson-name">¿Tiene la naturaleza valor intrínseco?</span><span class="lesson-dur">13 min</span></div>
+          <div class="lesson-item"><span class="lesson-icon">▶️</span><span class="lesson-name">Justicia climática: ¿quién paga los costos del cambio climático?</span><span class="lesson-dur">14 min</span></div>
+          <div class="lesson-item"><span class="lesson-icon">▶️</span><span class="lesson-name">Derechos de los animales: Singer y el especismo</span><span class="lesson-dur">12 min</span></div>
+          <div class="lesson-item"><span class="lesson-icon">✏️</span><span class="lesson-name">Reflexión: tu huella ética en el mundo natural</span><span class="lesson-dur">Actividad</span></div>
+        </div>
+      </div>
+
+      <!-- M05 -->
+      <div class="module">
+        <div class="module-header" onclick="toggleModule(this)">
+          <div class="module-header-left">
+            <span class="module-num">M05</span>
+            <div>
+              <div class="module-name">Derechos Humanos y Relativismo Moral</div>
+              <div class="module-lessons">4 lecciones · 50 min</div>
+            </div>
+          </div>
+          <span class="module-chevron">▼</span>
+        </div>
+        <div class="module-body">
+          <div class="lesson-item"><span class="lesson-icon">▶️</span><span class="lesson-name">¿Son los derechos humanos universales o culturales?</span><span class="lesson-dur">14 min</span></div>
+          <div class="lesson-item"><span class="lesson-icon">▶️</span><span class="lesson-name">Relativismo moral vs. universalismo ético</span><span class="lesson-dur">13 min</span></div>
+          <div class="lesson-item"><span class="lesson-icon">▶️</span><span class="lesson-name">Libertad de expresión: límites y responsabilidad</span><span class="lesson-dur">12 min</span></div>
+          <div class="lesson-item"><span class="lesson-icon">📄</span><span class="lesson-name">La Declaración Universal: historia y tensiones actuales</span><span class="lesson-dur">Lectura</span></div>
+        </div>
+      </div>
+
+      <!-- M06 -->
+      <div class="module">
+        <div class="module-header" onclick="toggleModule(this)">
+          <div class="module-header-left">
+            <span class="module-num">M06</span>
+            <div>
+              <div class="module-name">Ética Empresarial y Económica</div>
+              <div class="module-lessons">4 lecciones · 50 min</div>
+            </div>
+          </div>
+          <span class="module-chevron">▼</span>
+        </div>
+        <div class="module-body">
+          <div class="lesson-item"><span class="lesson-icon">▶️</span><span class="lesson-name">¿Tienen las empresas obligaciones morales?</span><span class="lesson-dur">13 min</span></div>
+          <div class="lesson-item"><span class="lesson-icon">▶️</span><span class="lesson-name">Desigualdad económica: ¿es éticamente aceptable?</span><span class="lesson-dur">14 min</span></div>
+          <div class="lesson-item"><span class="lesson-icon">▶️</span><span class="lesson-name">Corrupción, responsabilidad corporativa y whistleblowing</span><span class="lesson-dur">12 min</span></div>
+          <div class="lesson-item"><span class="lesson-icon">✏️</span><span class="lesson-name">Caso: ¿es ético comprar en empresas con malas prácticas laborales?</span><span class="lesson-dur">Reflexión</span></div>
+        </div>
+      </div>
+
+      <!-- M07 -->
+      <div class="module">
+        <div class="module-header" onclick="toggleModule(this)">
+          <div class="module-header-left">
+            <span class="module-num">M07</span>
+            <div>
+              <div class="module-name">Tu posición moral: construye tu ética personal</div>
+              <div class="module-lessons">4 lecciones · 45 min</div>
+            </div>
+          </div>
+          <span class="module-chevron">▼</span>
+        </div>
+        <div class="module-body">
+          <div class="lesson-item"><span class="lesson-icon">▶️</span><span class="lesson-name">¿De dónde vienen tus valores morales?</span><span class="lesson-dur">12 min</span></div>
+          <div class="lesson-item"><span class="lesson-icon">▶️</span><span class="lesson-name">Cómo razonar ante un dilema ético real</span><span class="lesson-dur">13 min</span></div>
+          <div class="lesson-item"><span class="lesson-icon">▶️</span><span class="lesson-name">Coherencia moral: teoría y práctica en tu vida</span><span class="lesson-dur">10 min</span></div>
+          <div class="lesson-item"><span class="lesson-icon">✏️</span><span class="lesson-name">Proyecto final: ensayo sobre un dilema contemporáneo a tu elección</span><span class="lesson-dur">Evaluación</span></div>
+        </div>
+      </div>
+
+      <!-- DILEMAS -->
+      <h2 class="dilemmas-title">Dilemas del curso</h2>
+      <p class="dilemmas-sub">Casos reales que pondrán a prueba tu pensamiento moral</p>
+      <div class="dilemma-grid">
+        <div class="dilemma-card">
+          <span class="dilemma-emoji">🤖</span>
+          <div>
+            <div class="dilemma-title">El coche autónomo y la decisión fatal</div>
+            <div class="dilemma-desc">Si un coche sin conductor debe elegir entre atropellar a un peatón o poner en riesgo al pasajero, ¿quién programa esa decisión y con qué criterio moral?</div>
+          </div>
+        </div>
+        <div class="dilemma-card">
+          <span class="dilemma-emoji">🧬</span>
+          <div>
+            <div class="dilemma-title">Bebés de diseño: ¿mejora o eugenesia?</div>
+            <div class="dilemma-desc">La edición genética permite eliminar enfermedades hereditarias, pero también abre la puerta a seleccionar características físicas o cognitivas. ¿Dónde está la línea?</div>
+          </div>
+        </div>
+        <div class="dilemma-card">
+          <span class="dilemma-emoji">🌊</span>
+          <div>
+            <div class="dilemma-title">Justicia climática intergeneracional</div>
+            <div class="dilemma-desc">Las generaciones actuales consumen recursos que afectarán a quienes aún no nacen. ¿Tenemos obligaciones morales con personas del futuro que no tienen voz ni voto?</div>
+          </div>
+        </div>
+        <div class="dilemma-card">
+          <span class="dilemma-emoji">💊</span>
+          <div>
+            <div class="dilemma-title">El último respirador disponible</div>
+            <div class="dilemma-desc">En una pandemia con recursos médicos limitados, ¿cómo decidir quién recibe tratamiento? ¿Por edad, por probabilidad de sobrevivir, por mérito social?</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT -->
+    <div>
+      <div class="side-section">
+        <div class="side-section-title">Lo que aprenderás</div>
+        <div class="skills-list">
+          <span class="skill-tag">Análisis de dilemas</span>
+          <span class="skill-tag">Bioética</span>
+          <span class="skill-tag">Ética de la IA</span>
+          <span class="skill-tag">Derechos humanos</span>
+          <span class="skill-tag">Utilitarismo</span>
+          <span class="skill-tag">Deontología</span>
+          <span class="skill-tag">Ética ambiental</span>
+          <span class="skill-tag">Razonamiento moral</span>
+          <span class="skill-tag">Responsabilidad corporativa</span>
+          <span class="skill-tag">Pensamiento crítico</span>
+        </div>
+      </div>
+
+      <div class="side-section" style="margin-top:2rem;">
+        <div class="side-section-title">Tu progreso</div>
+        <div style="font-size:0.82rem;color:var(--muted);margin-bottom:0.5rem;">0 de 28 lecciones completadas</div>
+        <div class="progress-bar-wrap">
+          <div class="progress-bar" style="--target:0%"></div>
+        </div>
+        <div style="font-size:0.75rem;color:var(--muted);margin-top:0.5rem;">0% completado</div>
+      </div>
+
+      <div class="side-section" style="margin-top:2rem;background:var(--glass-bg);border:1px solid var(--glass-border);border-radius:16px;padding:1.4rem;backdrop-filter:blur(12px);">
+        <div class="side-section-title">Recursos del curso</div>
+        <div class="resource-item">
+          <span class="resource-icon">📑</span>
+          <span class="resource-name">Marco de análisis ético (plantilla)</span>
+          <span class="resource-type">PDF</span>
+        </div>
+        <div class="resource-item">
+          <span class="resource-icon">📖</span>
+          <span class="resource-name">Glosario de ética aplicada</span>
+          <span class="resource-type">PDF</span>
+        </div>
+        <div class="resource-item">
+          <span class="resource-icon">🗺️</span>
+          <span class="resource-name">Mapa de corrientes éticas contemporáneas</span>
+          <span class="resource-type">Imagen</span>
+        </div>
+        <div class="resource-item">
+          <span class="resource-icon">📚</span>
+          <span class="resource-name">Lecturas recomendadas por módulo</span>
+          <span class="resource-type">Lista</span>
+        </div>
+      </div>
+
+      <div class="side-section" style="margin-top:2rem;background:linear-gradient(135deg,rgba(0,201,167,0.08),rgba(0,119,255,0.08));border:1px solid rgba(0,201,167,0.2);border-radius:16px;padding:1.4rem;">
+        <div style="font-size:1.2rem;margin-bottom:0.5rem;">💡</div>
+        <div style="font-size:0.88rem;font-weight:700;margin-bottom:0.4rem;">Tip de estudio</div>
+        <div style="font-size:0.8rem;color:var(--muted);line-height:1.7;">
+          Ante cada dilema, intenta argumentar primero la posición contraria a la tuya. Entender el mejor argumento del otro lado es la base del razonamiento ético honesto.
+        </div>
+      </div>
+
+      <div class="side-section" style="margin-top:2rem;background:var(--glass-bg);border:1px solid var(--glass-border);border-radius:16px;padding:1.4rem;backdrop-filter:blur(12px);">
+        <div class="side-section-title">Pensadores clave</div>
+        <div style="display:flex;flex-direction:column;gap:0.7rem;">
+          <div style="display:flex;align-items:center;gap:0.7rem;font-size:0.82rem;">
+            <span style="font-size:1.1rem;">🐾</span>
+            <div><strong>Peter Singer</strong> <span style="color:var(--muted)">— Ética animal y utilitarismo</span></div>
+          </div>
+          <div style="display:flex;align-items:center;gap:0.7rem;font-size:0.82rem;">
+            <span style="font-size:1.1rem;">🧬</span>
+            <div><strong>Michael Sandel</strong> <span style="color:var(--muted)">— Justicia y bioética</span></div>
+          </div>
+          <div style="display:flex;align-items:center;gap:0.7rem;font-size:0.82rem;">
+            <span style="font-size:1.1rem;">🌍</span>
+            <div><strong>Martha Nussbaum</strong> <span style="color:var(--muted)">— Enfoque de capacidades</span></div>
+          </div>
+          <div style="display:flex;align-items:center;gap:0.7rem;font-size:0.82rem;">
+            <span style="font-size:1.1rem;">🤖</span>
+            <div><strong>Nick Bostrom</strong> <span style="color:var(--muted)">— Ética de la IA y transhumanismo</span></div>
+          </div>
+          <div style="display:flex;align-items:center;gap:0.7rem;font-size:0.82rem;">
+            <span style="font-size:1.1rem;">⚖️</span>
+            <div><strong>Judith Jarvis Thomson</strong> <span style="color:var(--muted)">— Dilemas y derechos</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>© 2025 <span>PhilosAcademy</span> — Conocimiento libre para todos &nbsp;|&nbsp; Contacto: hola@philosacademy.org</p>
+  </footer>
+
+  <script>
+    const container = document.getElementById('particles');
+    for (let i = 0; i < 35; i++) {
+      const p = document.createElement('div');
+      p.className = 'particle';
+      p.style.cssText = `
+        left: ${Math.random() * 100}%;
+        width: ${Math.random() * 3 + 1}px;
+        height: ${Math.random() * 3 + 1}px;
+        animation-duration: ${Math.random() * 18 + 12}s;
+        animation-delay: ${Math.random() * 10}s;
+        opacity: ${Math.random() * 0.5 + 0.1};
+        background: ${Math.random() > 0.5 ? '#00c9a7' : '#0077ff'};
+      `;
+      container.appendChild(p);
+    }
+
+    function toggleModule(header) {
+      const module = header.closest('.module');
+      module.classList.toggle('open');
+    }
+  </script>
+</body>
+</html>

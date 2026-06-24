@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>LogosAcademy — Acceder</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Raleway:wght@300;400;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #050a14; --accent: #00c9a7; --accent2: #0077ff;
+      --text: #e8edf5; --muted: #7a8ba0;
+      --glass: rgba(255,255,255,0.05); --border: rgba(255,255,255,0.12);
+      --error: #ff4d6d; --success: #00c9a7;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Raleway', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; overflow-x: hidden; padding: 2rem 1rem; }
+
+    body::before {
+      content: ''; position: fixed; inset: 0; z-index: 0; pointer-events: none;
+      background:
+        radial-gradient(ellipse 70% 50% at 15% 15%, rgba(0,119,255,0.2) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 50% at 85% 85%, rgba(0,201,167,0.18) 0%, transparent 60%),
+        radial-gradient(ellipse 40% 40% at 50% 50%, rgba(0,50,120,0.15) 0%, transparent 70%);
+      animation: bg 12s ease-in-out infinite alternate;
+    }
+    @keyframes bg { 0%{opacity:.8} 100%{opacity:1} }
+
+    /* LOGO */
+    .logo { font-family: 'Cinzel', serif; font-size: 1.6rem; font-weight: 900; letter-spacing: .06em; background: linear-gradient(135deg, var(--accent), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; text-decoration: none; margin-bottom: 2rem; position: relative; z-index: 1; }
+
+    /* CARD */
+    .card {
+      position: relative; z-index: 1;
+      width: 100%; max-width: 480px;
+      background: var(--glass); border: 1px solid var(--border);
+      border-radius: 24px; backdrop-filter: blur(20px);
+      padding: 2.5rem 2rem;
+      animation: fadeUp .5s ease both;
+    }
+    @keyframes fadeUp { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+
+    /* TABS */
+    .tabs { display: flex; gap: .5rem; margin-bottom: 2rem; background: rgba(255,255,255,.04); border-radius: 12px; padding: .3rem; }
+    .tab { flex: 1; padding: .6rem; border-radius: 9px; border: none; background: transparent; color: var(--muted); font-family: 'Raleway', sans-serif; font-size: .85rem; font-weight: 600; letter-spacing: .06em; cursor: pointer; transition: all .2s; }
+    .tab.active { background: linear-gradient(135deg, rgba(0,201,167,.2), rgba(0,119,255,.2)); color: var(--text); border: 1px solid rgba(0,201,167,.3); }
+
+    /* FORM */
+    .form { display: flex; flex-direction: column; gap: 1rem; }
+    .form.hidden { display: none; }
+
+    .field { display: flex; flex-direction: column; gap: .4rem; }
+    .field label { font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+    .field input, .field select {
+      padding: .75rem 1rem; background: rgba(255,255,255,.06);
+      border: 1px solid var(--border); border-radius: 10px;
+      color: var(--text); font-family: 'Raleway', sans-serif; font-size: .9rem;
+      transition: border-color .2s, box-shadow .2s; outline: none;
+      appearance: none; -webkit-appearance: none;
+    }
+    .field input:focus, .field select:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(0,201,167,.15); }
+    .field select option { background: #0b1628; color: var(--text); }
+
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+    .section-label {
+      font-size: .7rem; font-weight: 700; letter-spacing: .15em; text-transform: uppercase;
+      color: var(--accent); padding: .4rem 0; border-bottom: 1px solid rgba(0,201,167,.2);
+      margin-top: .5rem;
+    }
+
+    .btn {
+      margin-top: .5rem; padding: .85rem; border: none; border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: #fff; font-family: 'Raleway', sans-serif; font-weight: 700;
+      font-size: .9rem; letter-spacing: .06em; text-transform: uppercase;
+      cursor: pointer; box-shadow: 0 4px 20px rgba(0,201,167,.3);
+      transition: transform .2s, box-shadow .2s;
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(0,201,167,.45); }
+    .btn:active { transform: translateY(0); }
+
+    .msg { padding: .75rem 1rem; border-radius: 10px; font-size: .83rem; font-weight: 600; text-align: center; display: none; }
+    .msg.error { background: rgba(255,77,109,.12); border: 1px solid rgba(255,77,109,.3); color: var(--error); }
+    .msg.success { background: rgba(0,201,167,.1); border: 1px solid rgba(0,201,167,.3); color: var(--success); }
+    .msg.show { display: block; }
+
+    .divider { text-align: center; color: var(--muted); font-size: .78rem; position: relative; margin: .5rem 0; }
+    .divider::before, .divider::after { content: ''; position: absolute; top: 50%; width: 38%; height: 1px; background: var(--border); }
+    .divider::before { left: 0; } .divider::after { right: 0; }
+
+    .link-btn { background: none; border: none; color: var(--accent); font-family: 'Raleway', sans-serif; font-size: .83rem; cursor: pointer; text-decoration: underline; }
+
+    .back-link { position: relative; z-index: 1; margin-top: 1.5rem; font-size: .82rem; color: var(--muted); }
+    .back-link a { color: var(--accent); text-decoration: none; font-weight: 600; }
+
+    /* CONSENT */
+    .consent { display: flex; align-items: flex-start; gap: .6rem; font-size: .76rem; color: var(--muted); line-height: 1.5; }
+    .consent input[type="checkbox"] { margin-top: .2rem; accent-color: var(--accent); flex-shrink: 0; }
+
+    /* PASSWORD TOGGLE */
+    .pass-wrap { position: relative; }
+    .pass-wrap input { width: 100%; padding-right: 2.8rem; }
+    .pass-toggle { position: absolute; right: .8rem; top: 50%; transform: translateY(-50%); background: none; border: none; color: var(--muted); cursor: pointer; font-size: 1rem; padding: 0; }
+
+    /* PASSWORD ERROR BOX */
+    .pass-error-box {
+      display: none; background: rgba(255,77,109,.08);
+      border: 1px solid rgba(255,77,109,.3); border-radius: 12px;
+      padding: 1rem 1.2rem; margin-top: .3rem;
+    }
+    .pass-error-box.show { display: block; }
+    .pass-error-title {
+      display: flex; align-items: center; gap: .5rem;
+      font-weight: 700; font-size: .88rem; color: var(--error);
+      margin-bottom: .6rem;
+    }
+    .pass-req-list { list-style: none; display: flex; flex-direction: column; gap: .4rem; }
+    .pass-req-list li {
+      display: flex; align-items: center; gap: .5rem;
+      font-size: .82rem; color: var(--muted); transition: color .2s;
+    }
+    .pass-req-list li.ok { color: var(--accent); }
+    .pass-req-list li .req-icon { font-size: .9rem; flex-shrink: 0; }
+    .pass-req-list li strong { color: var(--text); }
+    .pass-req-list li.ok strong { color: var(--accent); }
+
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: rgba(0,201,167,.4); border-radius: 3px; }
+  </style>
+</head>
+<body>
+
+  <a href="academia-5.html" class="logo">LogosAcademy</a>
+
+  <div class="card">
+    <div class="tabs">
+      <button class="tab active" onclick="switchTab('login')">Iniciar sesión</button>
+      <button class="tab" onclick="switchTab('register')">Crear cuenta</button>
+    </div>
+
+    <!-- LOGIN -->
+    <div class="form" id="form-login">
+      <div class="field">
+        <label>Correo electrónico</label>
+        <input type="email" id="login-email" placeholder="tu@correo.com" autocomplete="email"/>
+      </div>
+      <div class="field">
+        <label>Contraseña</label>
+        <div class="pass-wrap">
+          <input type="password" id="login-pass" placeholder="••••••••" autocomplete="current-password"/>
+          <button class="pass-toggle" onclick="togglePass('login-pass', this)">👁</button>
+        </div>
+      </div>
+      <div id="login-msg" class="msg"></div>
+      <button class="btn" onclick="doLogin()">Entrar</button>
+      <div class="divider">o</div>
+      <div style="text-align:center;font-size:.82rem;color:var(--muted);">
+        ¿No tienes cuenta? <button class="link-btn" onclick="switchTab('register')">Regístrate gratis</button>
+      </div>
+    </div>
+
+    <!-- REGISTER -->
+    <div class="form hidden" id="form-register">
+      <div class="section-label">Datos básicos</div>
+      <div class="row">
+        <div class="field">
+          <label>Nombre</label>
+          <input type="text" id="reg-nombre" placeholder="Tu nombre" autocomplete="given-name"/>
+        </div>
+        <div class="field">
+          <label>Apellido</label>
+          <input type="text" id="reg-apellido" placeholder="Tu apellido" autocomplete="family-name"/>
+        </div>
+      </div>
+      <div class="field">
+        <label>Correo electrónico</label>
+        <input type="email" id="reg-email" placeholder="tu@correo.com" autocomplete="email"/>
+      </div>
+      <div class="field">
+        <label>Contraseña</label>
+        <div class="pass-wrap">
+          <input type="password" id="reg-pass" placeholder="Mínimo 8 caracteres" autocomplete="new-password" oninput="checkPass()"/>
+          <button class="pass-toggle" onclick="togglePass('reg-pass', this)">👁</button>
+        </div>
+        <div class="pass-error-box" id="pass-error-box">
+          <div class="pass-error-title">❌ La contraseña no cumple con los requisitos de seguridad.</div>
+          <div style="font-size:.83rem;color:var(--muted);margin-bottom:.7rem;">Tu contraseña debe incluir:</div>
+          <ul class="pass-req-list">
+            <li id="req-len"><span class="req-icon">•</span> Al menos <strong>8 caracteres</strong></li>
+            <li id="req-upper"><span class="req-icon">•</span> Una letra <strong>mayúscula</strong></li>
+            <li id="req-num"><span class="req-icon">•</span> Un <strong>número</strong></li>
+            <li id="req-special"><span class="req-icon">•</span> Un <strong>carácter especial</strong> (ej. *, #, $)</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="section-label">Perfil profesional</div>
+      <div class="row">
+        <div class="field">
+          <label>País</label>
+          <select id="reg-pais">
+            <option value="">Selecciona...</option>
+            <option>Costa Rica</option><option>México</option><option>Colombia</option>
+            <option>Argentina</option><option>España</option><option>Chile</option>
+            <option>Perú</option><option>Venezuela</option><option>Ecuador</option>
+            <option>Guatemala</option><option>Honduras</option><option>El Salvador</option>
+            <option>Nicaragua</option><option>Panamá</option><option>Bolivia</option>
+            <option>Paraguay</option><option>Uruguay</option><option>Rep. Dominicana</option>
+            <option>Cuba</option><option>Puerto Rico</option><option>Otro</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Edad</label>
+          <select id="reg-edad">
+            <option value="">Selecciona...</option>
+            <option>Menor de 18</option><option>18–24</option><option>25–34</option>
+            <option>35–44</option><option>45–54</option><option>55+</option>
+          </select>
+        </div>
+      </div>
+      <div class="row">
+        <div class="field">
+          <label>Ocupación</label>
+          <select id="reg-ocupacion">
+            <option value="">Selecciona...</option>
+            <option>Estudiante universitario</option>
+            <option>Estudiante secundaria</option>
+            <option>Docente / Educador</option>
+            <option>Profesional independiente</option>
+            <option>Empleado empresa privada</option>
+            <option>Empleado sector público</option>
+            <option>Empresario / Emprendedor</option>
+            <option>Investigador / Académico</option>
+            <option>Desempleado</option>
+            <option>Otro</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Nivel educativo</label>
+          <select id="reg-educacion">
+            <option value="">Selecciona...</option>
+            <option>Secundaria incompleta</option>
+            <option>Secundaria completa</option>
+            <option>Técnico / Vocacional</option>
+            <option>Universidad incompleta</option>
+            <option>Universidad completa</option>
+            <option>Posgrado</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="section-label">Intereses y motivación</div>
+      <div class="field">
+        <label>¿Por qué te interesa LogosAcademy?</label>
+        <select id="reg-motivacion">
+          <option value="">Selecciona...</option>
+          <option>Desarrollo personal</option>
+          <option>Complementar mis estudios</option>
+          <option>Mi trabajo lo requiere</option>
+          <option>Me lo recomendó alguien</option>
+          <option>Simple curiosidad intelectual</option>
+          <option>Preparar clases o contenido</option>
+          <option>Otro</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>¿Cómo conociste a LogosAcademy?</label>
+        <select id="reg-fuente">
+          <option value="">Selecciona...</option>
+          <option>Facebook</option><option>Instagram</option><option>TikTok</option>
+          <option>YouTube</option><option>Búsqueda en Google</option>
+          <option>Recomendación de alguien</option><option>Reddit</option>
+          <option>Televisión</option><option>Publicidad en internet</option>
+          <option>Otro</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>¿Estarías dispuesto a pagar por contenido premium?</label>
+        <select id="reg-premium">
+          <option value="">Selecciona...</option>
+          <option>Sí, sin duda</option>
+          <option>Quizás, depende del precio</option>
+          <option>Prefiero solo contenido gratuito</option>
+          <option>No lo sé aún</option>
+        </select>
+      </div>
+
+      <div class="consent">
+        <input type="checkbox" id="reg-consent"/>
+        <label for="reg-consent">Acepto que mis datos sean utilizados para mejorar la plataforma y que puedan compartirse de forma anonimizada con socios educativos.</label>
+      </div>
+
+      <div id="reg-msg" class="msg"></div>
+      <button class="btn" onclick="doRegister()">Crear cuenta gratis</button>
+      <div class="divider">o</div>
+      <div style="text-align:center;font-size:.82rem;color:var(--muted);">
+        ¿Ya tienes cuenta? <button class="link-btn" onclick="switchTab('login')">Inicia sesión</button>
+      </div>
+    </div>
+  </div>
+
+  <p class="back-link">← <a href="academia-5.html">Volver al inicio</a></p>
+
+  <script>
+    // ── DB helpers ──────────────────────────────────────────────
+    function getDB() {
+      return JSON.parse(localStorage.getItem('logos_users') || '[]');
+    }
+    function saveDB(users) {
+      localStorage.setItem('logos_users', JSON.stringify(users));
+    }
+    function setSession(user) {
+      const safe = { ...user }; delete safe.pass;
+      sessionStorage.setItem('logos_session', JSON.stringify(safe));
+    }
+    function getSession() {
+      const s = sessionStorage.getItem('logos_session');
+      return s ? JSON.parse(s) : null;
+    }
+
+    // ── UI helpers ──────────────────────────────────────────────
+    function switchTab(tab) {
+      document.querySelectorAll('.tab').forEach((t, i) => {
+        t.classList.toggle('active', (i === 0 && tab === 'login') || (i === 1 && tab === 'register'));
+      });
+      document.getElementById('form-login').classList.toggle('hidden', tab !== 'login');
+      document.getElementById('form-register').classList.toggle('hidden', tab !== 'register');
+    }
+
+    function showMsg(id, text, type) {
+      const el = document.getElementById(id);
+      el.textContent = text;
+      el.className = `msg ${type} show`;
+      setTimeout(() => el.classList.remove('show'), 4000);
+    }
+
+    function togglePass(id, btn) {
+      const inp = document.getElementById(id);
+      if (inp.type === 'password') { inp.type = 'text'; btn.textContent = '🙈'; }
+      else { inp.type = 'password'; btn.textContent = '👁'; }
+    }
+
+    function val(id) { return document.getElementById(id)?.value?.trim() || ''; }
+
+    // ── Password live check ─────────────────────────────────────
+    function checkPass() {
+      const p = document.getElementById('reg-pass').value;
+      const box = document.getElementById('pass-error-box');
+      const hasLen     = p.length >= 8;
+      const hasUpper   = /[A-Z]/.test(p);
+      const hasNum     = /[0-9]/.test(p);
+      const hasSpecial = /[^A-Za-z0-9]/.test(p);
+
+      function setReq(id, ok) {
+        const el = document.getElementById(id);
+        el.classList.toggle('ok', ok);
+        el.querySelector('.req-icon').textContent = ok ? '✓' : '•';
+      }
+      setReq('req-len',     hasLen);
+      setReq('req-upper',   hasUpper);
+      setReq('req-num',     hasNum);
+      setReq('req-special', hasSpecial);
+
+      // Mostrar caja solo si el usuario está escribiendo y no cumple todo
+      if (p.length > 0 && !(hasLen && hasUpper && hasNum && hasSpecial)) {
+        box.classList.add('show');
+      } else {
+        box.classList.remove('show');
+      }
+      return hasLen && hasUpper && hasNum && hasSpecial;
+    }
+
+    // ── Allowed email domains ───────────────────────────────────
+    const ALLOWED_DOMAINS = [
+      'gmail.com', 'googlemail.com',
+      'hotmail.com', 'hotmail.es', 'hotmail.co.cr', 'outlook.com', 'outlook.es',
+      'live.com', 'live.es', 'msn.com',
+      'protonmail.com', 'proton.me', 'pm.me',
+      'icloud.com', 'me.com', 'mac.com',
+      'yahoo.com', 'yahoo.es',
+    ];
+
+    function isAllowedEmail(email) {
+      const domain = email.split('@')[1]?.toLowerCase();
+      return domain && ALLOWED_DOMAINS.includes(domain);
+    }
+
+    // ── LOGIN ───────────────────────────────────────────────────
+    function doLogin() {
+      const email = val('login-email');
+      const pass  = val('login-pass');
+      if (!email || !pass) return showMsg('login-msg', 'Completa todos los campos.', 'error');
+
+      const users = getDB();
+      const user = users.find(u => u.email === email && u.pass === btoa(pass));
+      if (!user) return showMsg('login-msg', 'Correo o contraseña incorrectos.', 'error');
+
+      // actualizar último acceso
+      user.lastLogin = new Date().toISOString();
+      user.loginCount = (user.loginCount || 0) + 1;
+      saveDB(users);
+      setSession(user);
+
+      showMsg('login-msg', `¡Bienvenido de vuelta, ${user.nombre}!`, 'success');
+      setTimeout(() => window.location.href = 'academia-5.html', 1200);
+    }
+
+    // ── REGISTER ────────────────────────────────────────────────
+    function doRegister() {
+      const nombre     = val('reg-nombre');
+      const apellido   = val('reg-apellido');
+      const email      = val('reg-email');
+      const pass       = val('reg-pass');
+      const pais       = val('reg-pais');
+      const edad       = val('reg-edad');
+      const ocupacion  = val('reg-ocupacion');
+      const educacion  = val('reg-educacion');
+      const motivacion = val('reg-motivacion');
+      const fuente     = val('reg-fuente');
+      const premium    = val('reg-premium');
+      const consent    = document.getElementById('reg-consent').checked;
+
+      // Validaciones básicas
+      if (!nombre || !apellido || !email || !pass)
+        return showMsg('reg-msg', 'Nombre, apellido, correo y contraseña son obligatorios.', 'error');
+
+      // Validar formato de correo
+      if (!/\S+@\S+\.\S+/.test(email))
+        return showMsg('reg-msg', 'Ingresa un correo electrónico válido.', 'error');
+
+      // Validar dominio de correo permitido
+      if (!isAllowedEmail(email))
+        return showMsg('reg-msg', 'Solo se aceptan correos de Gmail, Hotmail/Outlook, ProtonMail, iCloud o Yahoo.', 'error');
+
+      // Validar contraseña segura
+      if (!checkPass()) {
+        document.getElementById('pass-error-box').classList.add('show');
+        return showMsg('reg-msg', 'La contraseña no cumple con los requisitos de seguridad.', 'error');
+      }
+
+      if (!consent)
+        return showMsg('reg-msg', 'Debes aceptar el uso de datos para registrarte.', 'error');
+
+      const users = getDB();
+      if (users.find(u => u.email === email))
+        return showMsg('reg-msg', 'Este correo ya está registrado.', 'error');
+
+      const newUser = {
+        id:          'u_' + Date.now(),
+        nombre, apellido, email,
+        pass:        btoa(pass),
+        pais, edad, ocupacion, educacion, motivacion, fuente, premium,
+        consentimiento: consent,
+        fechaRegistro:  new Date().toISOString(),
+        lastLogin:       new Date().toISOString(),
+        loginCount:      1,
+        cursosVisitados: [],
+        dispositivo:     /Mobi|Android/i.test(navigator.userAgent) ? 'Móvil' : 'Desktop',
+        idioma:          navigator.language || 'es'
+      };
+
+      users.push(newUser);
+      saveDB(users);
+      setSession(newUser);
+
+      showMsg('reg-msg', `¡Cuenta creada! Bienvenido, ${nombre} 🎉`, 'success');
+      setTimeout(() => window.location.href = 'academia-5.html', 1400);
+    }
+
+    // ── Auto-redirect si ya hay sesión ──────────────────────────
+    if (getSession()) window.location.href = 'academia-5.html';
+
+    // Enter para submit
+    document.addEventListener('keydown', e => {
+      if (e.key !== 'Enter') return;
+      const loginHidden = document.getElementById('form-login').classList.contains('hidden');
+      loginHidden ? doRegister() : doLogin();
+    });
+  </script>
+</body>
+</html>

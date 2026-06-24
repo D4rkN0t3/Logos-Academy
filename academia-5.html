@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>PhilosAcademy — Aprende sin límites</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Raleway:wght@300;400;600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg-deep:    #050a14;
+      --bg-mid:     #0b1628;
+      --accent:     #00c9a7;
+      --accent2:    #0077ff;
+      --text:       #e8edf5;
+      --muted:      #7a8ba0;
+      --glass-bg:   rgba(255,255,255,0.05);
+      --glass-border: rgba(255,255,255,0.12);
+      --glow:       0 0 30px rgba(0,201,167,0.25);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Raleway', sans-serif;
+      background: var(--bg-deep);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed; inset: 0; z-index: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 20% 10%, rgba(0,119,255,0.18) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 50% at 80% 80%, rgba(0,201,167,0.15) 0%, transparent 60%),
+        radial-gradient(ellipse 40% 40% at 50% 40%, rgba(0,50,120,0.2) 0%, transparent 70%);
+      animation: bgPulse 10s ease-in-out infinite alternate;
+      pointer-events: none;
+    }
+    @keyframes bgPulse {
+      0%  { opacity: 0.8; transform: scale(1); }
+      100%{ opacity: 1;   transform: scale(1.04); }
+    }
+
+    .particles { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+    .particle {
+      position: absolute; width: 2px; height: 2px;
+      background: var(--accent); border-radius: 50%; opacity: 0;
+      animation: float linear infinite;
+    }
+    @keyframes float {
+      0%   { transform: translateY(100vh) translateX(0); opacity: 0; }
+      10%  { opacity: 0.6; }
+      90%  { opacity: 0.3; }
+      100% { transform: translateY(-10vh) translateX(40px); opacity: 0; }
+    }
+
+    /* NAVBAR */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 3rem; height: 68px;
+      background: rgba(5,10,20,0.7);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--glass-border);
+    }
+    .nav-logo {
+      font-family: 'Cinzel', serif; font-size: 1.3rem; font-weight: 900;
+      letter-spacing: 0.06em;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+    .nav-links { display: flex; gap: 2.2rem; list-style: none; }
+    .nav-links a {
+      text-decoration: none; color: var(--muted); font-size: 0.85rem;
+      font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+      transition: color 0.25s;
+    }
+    .nav-links a:hover { color: var(--accent); }
+    .nav-cta {
+      padding: 0.45rem 1.3rem; border: 1.5px solid var(--accent);
+      border-radius: 6px; color: var(--accent) !important;
+      transition: background 0.25s, color 0.25s !important;
+    }
+    .nav-cta:hover {
+      background: var(--accent) !important;
+      color: var(--bg-deep) !important;
+      -webkit-text-fill-color: var(--bg-deep) !important;
+    }
+
+    /* HAMBURGER */
+    .hamburger {
+      display: none; flex-direction: column; justify-content: center;
+      gap: 5px; width: 36px; height: 36px; cursor: pointer;
+      background: none; border: none; padding: 4px; z-index: 200;
+    }
+    .hamburger span {
+      display: block; height: 2px; border-radius: 2px;
+      background: var(--text); transition: transform 0.3s, opacity 0.3s;
+      transform-origin: center;
+    }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* MOBILE MENU */
+    .mobile-menu {
+      position: fixed; top: 68px; left: 0; right: 0; z-index: 99;
+      background: rgba(5,10,20,0.97); backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--glass-border);
+      flex-direction: column; padding: 1.5rem 2rem 2rem;
+      transform: translateY(-8px); opacity: 0; pointer-events: none;
+      transition: transform 0.3s ease, opacity 0.3s ease;
+      display: flex;
+    }
+    .mobile-menu.open { transform: translateY(0); opacity: 1; pointer-events: all; }
+    .mobile-menu a {
+      text-decoration: none; color: var(--muted); font-size: 0.95rem;
+      font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+      padding: 1rem 0; border-bottom: 1px solid rgba(255,255,255,0.06);
+      transition: color 0.2s;
+    }
+    .mobile-menu a:last-child { border-bottom: none; }
+    .mobile-menu a:hover { color: var(--accent); }
+    .mobile-menu .mob-cta {
+      margin-top: 1rem; padding: 0.75rem; text-align: center;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      border-radius: 8px; color: #fff !important; border: none;
+      font-weight: 700 !important; -webkit-text-fill-color: #fff !important;
+    }
+
+    @media (max-width: 768px) {
+      nav { padding: 0 1.5rem; }
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+    }
+
+    /* HERO */
+    .hero {
+      position: relative; z-index: 1;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      text-align: center;
+      min-height: 100vh;
+      padding: 7rem 2rem 4rem;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.35rem 1rem; border: 1px solid var(--glass-border);
+      border-radius: 999px; background: var(--glass-bg);
+      font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 1.8rem;
+      animation: fadeDown 0.8s ease both;
+    }
+    .hero-badge::before { content: '●'; animation: blink 1.5s infinite; }
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.2} }
+
+    .hero h1 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(2.2rem, 6vw, 4.5rem);
+      font-weight: 900; line-height: 1.1; letter-spacing: -0.01em;
+      margin-bottom: 1.2rem;
+      animation: fadeDown 0.9s 0.1s ease both;
+    }
+    .hero h1 span {
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+
+    .hero p {
+      max-width: 560px; font-size: 1.05rem; color: var(--muted);
+      line-height: 1.8; margin-bottom: 1.4rem;
+      animation: fadeDown 1s 0.2s ease both;
+    }
+
+    /* BULLETS */
+    .hero-bullets {
+      display: flex; flex-direction: column; gap: 0.6rem;
+      margin-bottom: 2.4rem;
+      animation: fadeDown 1s 0.28s ease both;
+      text-align: left;
+    }
+    .hero-bullet {
+      display: flex; align-items: flex-start; gap: 0.65rem;
+      font-size: 0.95rem; color: var(--text); line-height: 1.5;
+    }
+    .hero-bullet::before {
+      content: '•';
+      color: var(--accent);
+      font-size: 1.3rem;
+      line-height: 1.2;
+      flex-shrink: 0;
+    }
+
+    .hero-buttons {
+      display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center;
+      animation: fadeDown 1s 0.35s ease both;
+    }
+    .btn-primary {
+      padding: 0.75rem 2rem;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      border: none; border-radius: 8px; color: #fff;
+      font-family: 'Raleway', sans-serif; font-weight: 700; font-size: 0.9rem;
+      letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer;
+      box-shadow: 0 4px 24px rgba(0,201,167,0.35);
+      transition: transform 0.2s, box-shadow 0.2s; text-decoration: none;
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(0,201,167,0.5); }
+    .btn-secondary {
+      padding: 0.75rem 2rem; background: transparent;
+      border: 1.5px solid var(--glass-border); border-radius: 8px;
+      color: var(--text); font-family: 'Raleway', sans-serif;
+      font-weight: 600; font-size: 0.9rem;
+      letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer;
+      backdrop-filter: blur(8px);
+      transition: border-color 0.2s, background 0.2s; text-decoration: none;
+    }
+    .btn-secondary:hover { border-color: var(--accent); background: var(--glass-bg); }
+
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-18px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* SECCIÓN CURSOS */
+    section { position: relative; z-index: 1; padding: 5rem 2rem; }
+    .section-title {
+      text-align: center; font-family: 'Cinzel', serif;
+      font-size: clamp(1.4rem, 3vw, 2.2rem); font-weight: 700;
+      letter-spacing: 0.04em; margin-bottom: 0.6rem;
+    }
+    .section-sub { text-align: center; color: var(--muted); font-size: 0.95rem; margin-bottom: 3.5rem; }
+
+    .cards-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.8rem; max-width: 1100px; margin: 0 auto;
+    }
+    .card {
+      position: relative; background: var(--glass-bg);
+      border: 1px solid var(--glass-border); border-radius: 24px;
+      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      padding: 2.2rem 1.5rem; text-align: center;
+      transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+      overflow: hidden; cursor: pointer;
+    }
+    .card::before {
+      content: ''; position: absolute; inset: 0;
+      background: radial-gradient(circle at 50% 0%, rgba(0,201,167,0.08), transparent 70%);
+      opacity: 0; transition: opacity 0.3s;
+    }
+    .card:hover { transform: translateY(-6px); box-shadow: var(--glow); border-color: rgba(0,201,167,0.4); }
+    .card:hover::before { opacity: 1; }
+    .card-icon {
+      width: 72px; height: 72px; border-radius: 50%;
+      background: linear-gradient(135deg, rgba(0,201,167,0.2), rgba(0,119,255,0.2));
+      border: 1.5px solid rgba(0,201,167,0.3);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.8rem; margin: 0 auto 1.2rem; transition: transform 0.3s;
+    }
+    .card:hover .card-icon { transform: scale(1.1) rotate(-5deg); }
+    .card h3 { font-family: 'Cinzel', serif; font-size: 1rem; font-weight: 700; letter-spacing: 0.04em; margin-bottom: 0.6rem; }
+    .card p { font-size: 0.82rem; color: var(--muted); line-height: 1.7; margin-bottom: 1.2rem; }
+    .card-tag {
+      display: inline-block; padding: 0.2rem 0.75rem; border-radius: 999px;
+      background: rgba(0,201,167,0.12); border: 1px solid rgba(0,201,167,0.3);
+      color: var(--accent); font-size: 0.72rem; font-weight: 600;
+      letter-spacing: 0.1em; text-transform: uppercase;
+    }
+
+    /* STATS */
+    .stats-row {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 2rem;
+      max-width: 800px; margin: 0 auto 4rem;
+    }
+    .stat {
+      text-align: center; background: var(--glass-bg);
+      border: 1px solid var(--glass-border); border-radius: 20px;
+      backdrop-filter: blur(12px); padding: 1.5rem 2.5rem; min-width: 160px;
+    }
+    .stat-num {
+      font-family: 'Cinzel', serif; font-size: 2.2rem; font-weight: 900;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+    .stat-label { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; margin-top: 0.3rem; }
+
+    /* FOOTER */
+    footer {
+      position: relative; z-index: 1; text-align: center;
+      padding: 2rem; border-top: 1px solid var(--glass-border);
+      color: var(--muted); font-size: 0.8rem; letter-spacing: 0.06em;
+    }
+    footer span { color: var(--accent); font-weight: 700; }
+
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg-deep); }
+    ::-webkit-scrollbar-thumb { background: rgba(0,201,167,0.4); border-radius: 3px; }
+  </style>
+</head>
+<body>
+
+  <div class="particles" id="particles"></div>
+
+  <!-- NAVBAR -->
+  <nav>
+    <div class="nav-logo">LogosAcademy</div>
+    <ul class="nav-links">
+      <li><a href="#inicio">Inicio</a></li>
+      <li><a href="#cursos">Cursos</a></li>
+      <li><a href="#nosotros">Nosotros</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+      <li id="nav-auth-desktop"><a href="login.html" class="nav-cta">Ingresar</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Menú">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- MOBILE MENU -->
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="#inicio" onclick="closeMenu()">Inicio</a>
+    <a href="#cursos" onclick="closeMenu()">Cursos</a>
+    <a href="#nosotros" onclick="closeMenu()">Nosotros</a>
+    <a href="#contacto" onclick="closeMenu()">Contacto</a>
+    <a href="login.html" class="mob-cta" id="mob-auth">Ingresar</a>
+  </div>
+
+  <!-- HERO -->
+  <div class="hero" id="inicio">
+    <div class="hero-badge">Academia 100% Gratuita</div>
+    <h1>Conocimiento<br/>para <span>todos.</span></h1>
+    <p>Aprende filosofía, pensamiento crítico, ética y política desde cero. Sin costos. Sin barreras. A tu ritmo.</p>
+
+    <div class="hero-bullets">
+      <div class="hero-bullet">Aprende a pensar por ti mismo (pensamiento crítico)</div>
+      <div class="hero-bullet">No dejes que te manipulen mediante un discurso embellecido para persuadirte</div>
+      <div class="hero-bullet">Aprende Política para conocer la situación del país</div>
+    </div>
+
+    <div class="hero-buttons">
+      <a href="#cursos" class="btn-primary">Explorar cursos</a>
+      <a href="#nosotros" class="btn-secondary">¿Quiénes somos?</a>
+    </div>
+  </div>
+
+  <!-- STATS -->
+  <section>
+    <div class="stats-row">
+      <div class="stat"><div class="stat-num">120+</div><div class="stat-label">Lecciones</div></div>
+      <div class="stat"><div class="stat-num">8</div><div class="stat-label">Áreas de estudio</div></div>
+      <div class="stat"><div class="stat-num">∞</div><div class="stat-label">Acceso gratuito</div></div>
+      <div class="stat"><div class="stat-num">4.9★</div><div class="stat-label">Valoración</div></div>
+    </div>
+  </section>
+
+  <!-- CURSOS -->
+  <section id="cursos">
+    <h2 class="section-title">Nuestras Áreas</h2>
+    <p class="section-sub">Elige tu camino y comienza hoy mismo — sin costo alguno.</p>
+    <div class="cards-grid">
+
+      <a href="filosofia-politica.html" class="card" style="text-decoration:none;color:inherit;">
+        <div class="card-icon">🏛️</div>
+        <h3>Filosofía Política</h3>
+        <p>Poder, justicia, legitimidad y bien común. De Platón a Rawls.</p>
+        <span class="card-tag">Fundacional</span>
+        <div style="margin-top:1rem;font-size:0.78rem;color:var(--accent);letter-spacing:0.08em;font-weight:600;">VER CURSO →</div>
+      </a>
+
+      <a href="etica-aplicada.html" class="card" style="text-decoration:none;color:inherit;">
+        <div class="card-icon">⚖️</div>
+        <h3>Ética Aplicada</h3>
+        <p>Dilemas morales contemporáneos: IA, bioética, medio ambiente y derechos.</p>
+        <span class="card-tag">Intermedio</span>
+        <div style="margin-top:1rem;font-size:0.78rem;color:var(--accent);letter-spacing:0.08em;font-weight:600;">VER CURSO →</div>
+      </a>
+
+
+
+      <a href="logica-y-retorica.html" class="card" style="text-decoration:none;color:inherit;">
+        <div class="card-icon">🗣️</div>
+        <h3>Lógica y Retórica</h3>
+        <p>Argumenta con rigor. Detecta falacias. Comunica con precisión.</p>
+        <span class="card-tag">Práctico</span>
+        <div style="margin-top:1rem;font-size:0.78rem;color:var(--accent);letter-spacing:0.08em;font-weight:600;">VER CURSO →</div>
+      </a>
+
+      <a href="filosofia-social.html" class="card" style="text-decoration:none;color:inherit;">
+        <div class="card-icon">🌍</div>
+        <h3>Filosofía Social</h3>
+        <p>Estructuras de poder, emancipación y crítica cultural. Habermas, Honneth.</p>
+        <span class="card-tag">Avanzado</span>
+        <div style="margin-top:1rem;font-size:0.78rem;color:var(--accent);letter-spacing:0.08em;font-weight:600;">VER CURSO →</div>
+      </a>
+
+      <a href="historia-del-pensamiento.html" class="card" style="text-decoration:none;color:inherit;">
+        <div class="card-icon">📜</div>
+        <h3>Historia del Pensamiento</h3>
+        <p>Recorre el pensamiento occidental y decolonial de forma accesible.</p>
+        <span class="card-tag">Fundacional</span>
+        <div style="margin-top:1rem;font-size:0.78rem;color:var(--accent);letter-spacing:0.08em;font-weight:600;">VER CURSO →</div>
+      </a>
+
+      <a href="filosofia-decolonial.html" class="card" style="text-decoration:none;color:inherit;">
+        <div class="card-icon">🌐</div>
+        <h3>Filosofía Decolonial</h3>
+        <p>Más allá de Europa. Pensamiento latinoamericano, africano y asiático.</p>
+        <span class="card-tag">Nuevo</span>
+        <div style="margin-top:1rem;font-size:0.78rem;color:var(--accent);letter-spacing:0.08em;font-weight:600;">VER CURSO →</div>
+      </a>
+
+      <a href="filosofia-de-la-tecnologia.html" class="card" style="text-decoration:none;color:inherit;">
+        <div class="card-icon">⚙️</div>
+        <h3>Filosofía de la Tecnología</h3>
+        <p>Qué significa ser humano en la era digital. IA, privacidad y poder.</p>
+        <span class="card-tag">Nuevo</span>
+        <div style="margin-top:1rem;font-size:0.78rem;color:var(--accent);letter-spacing:0.08em;font-weight:600;">VER CURSO →</div>
+      </a>
+
+      <a href="epistemologia.html" class="card" style="text-decoration:none;color:inherit;">
+        <div class="card-icon">🔍</div>
+        <h3>Epistemología</h3>
+        <p>¿Cómo sabemos lo que sabemos? Estudia el origen, los límites y la validez del conocimiento humano.</p>
+        <span class="card-tag">Fundacional</span>
+        <div style="margin-top:1rem;font-size:0.78rem;color:var(--accent);letter-spacing:0.08em;font-weight:600;">VER CURSO →</div>
+      </a>
+
+      <a href="teoria-de-la-argumentacion.html" class="card" style="text-decoration:none;color:inherit;">
+        <div class="card-icon">💬</div>
+        <h3>Teoría de la Argumentación</h3>
+        <p>Aprende a construir argumentos sólidos, detectar falacias y evaluar razonamientos con rigor.</p>
+        <span class="card-tag">Práctico</span>
+        <div style="margin-top:1rem;font-size:0.78rem;color:var(--accent);letter-spacing:0.08em;font-weight:600;">VER CURSO →</div>
+      </a>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer id="contacto">
+    <p>© 2025 <span>PhilosAcademy</span> — Conocimiento libre para todos &nbsp;|&nbsp; Contacto: hola@philosacademy.org</p>
+  </footer>
+
+  <script>
+    // Particles
+    const container = document.getElementById('particles');
+    for (let i = 0; i < 35; i++) {
+      const p = document.createElement('div');
+      p.className = 'particle';
+      p.style.cssText = `
+        left: ${Math.random() * 100}%;
+        width: ${Math.random() * 3 + 1}px;
+        height: ${Math.random() * 3 + 1}px;
+        animation-duration: ${Math.random() * 18 + 12}s;
+        animation-delay: ${Math.random() * 10}s;
+        opacity: ${Math.random() * 0.5 + 0.1};
+        background: ${Math.random() > 0.5 ? '#00c9a7' : '#0077ff'};
+      `;
+      container.appendChild(p);
+    }
+
+    // Hamburger
+    function toggleMenu() {
+      document.getElementById('hamburger').classList.toggle('open');
+      document.getElementById('mobile-menu').classList.toggle('open');
+    }
+    function closeMenu() {
+      document.getElementById('hamburger').classList.remove('open');
+      document.getElementById('mobile-menu').classList.remove('open');
+    }
+    // Cerrar al tocar fuera
+    document.addEventListener('click', function(e) {
+      const nav = document.querySelector('nav');
+      const menu = document.getElementById('mobile-menu');
+      if (!nav.contains(e.target) && !menu.contains(e.target)) closeMenu();
+    });
+
+    // Sesión
+    function getSession() {
+      try { return JSON.parse(sessionStorage.getItem('logos_session')); } catch { return null; }
+    }
+    function doLogout() {
+      sessionStorage.removeItem('logos_session');
+      location.reload();
+    }
+    const session = getSession();
+    if (session) {
+      // Desktop nav — muestra nombre clickeable al perfil + botón salir
+      const authDesk = document.getElementById('nav-auth-desktop');
+      if (authDesk) authDesk.innerHTML = `
+        <a href="perfil.html" style="color:var(--accent);font-weight:700;font-size:.85rem;text-decoration:none;">👤 ${session.nombre}</a>
+        &nbsp;
+        <button onclick="doLogout()" style="background:none;border:1px solid rgba(255,77,109,.4);border-radius:5px;color:#ff4d6d;font-size:.75rem;padding:.2rem .6rem;cursor:pointer;font-family:'Raleway',sans-serif;margin-left:.3rem;">Salir</button>`;
+      // Mobile nav — muestra nombre clickeable al perfil + salir
+      const mobAuth = document.getElementById('mob-auth');
+      if (mobAuth) {
+        mobAuth.textContent = `👤 ${session.nombre} — Ver perfil`;
+        mobAuth.href = 'perfil.html';
+        mobAuth.classList.remove('mob-cta');
+        mobAuth.style.cssText = 'margin-top:1rem;padding:.75rem;text-align:center;background:rgba(0,201,167,.1);border:1px solid rgba(0,201,167,.3);border-radius:8px;color:var(--accent);font-weight:700;display:block;text-decoration:none;';
+        // Añadir botón salir debajo en móvil
+        const salirMob = document.createElement('button');
+        salirMob.textContent = '⏻ Cerrar sesión';
+        salirMob.onclick = doLogout;
+        salirMob.style.cssText = 'width:100%;margin-top:.5rem;padding:.7rem;background:rgba(255,77,109,.1);border:1px solid rgba(255,77,109,.3);border-radius:8px;color:#ff4d6d;font-family:"Raleway",sans-serif;font-size:.85rem;font-weight:700;letter-spacing:.06em;cursor:pointer;';
+        mobAuth.parentNode.insertBefore(salirMob, mobAuth.nextSibling);
+      }
+    }
+  </script>
+</body>
+</html>

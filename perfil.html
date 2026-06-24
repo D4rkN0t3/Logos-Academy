@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mi Perfil — LogosAcademy</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Raleway:wght@300;400;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{--bg:#050a14;--accent:#00c9a7;--accent2:#0077ff;--text:#e8edf5;--muted:#7a8ba0;--glass:rgba(255,255,255,0.05);--border:rgba(255,255,255,0.12);--error:#ff4d6d;--success:#00c9a7}
+    html{scroll-behavior:smooth}
+    body{font-family:'Raleway',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden}
+    body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse 70% 50% at 15% 15%,rgba(0,119,255,0.18) 0%,transparent 60%),radial-gradient(ellipse 60% 50% at 85% 85%,rgba(0,201,167,0.15) 0%,transparent 60%),radial-gradient(ellipse 40% 40% at 50% 40%,rgba(0,50,120,0.2) 0%,transparent 70%);animation:bgP 10s ease-in-out infinite alternate}
+    @keyframes bgP{0%{opacity:.8}100%{opacity:1}}
+    nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:0 3rem;height:68px;background:rgba(5,10,20,0.75);backdrop-filter:blur(18px);border-bottom:1px solid var(--border)}
+    .nav-logo{font-family:'Cinzel',serif;font-size:1.3rem;font-weight:900;letter-spacing:.06em;background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;text-decoration:none}
+    .nav-back{display:flex;align-items:center;gap:.5rem;text-decoration:none;color:var(--muted);font-size:.85rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;transition:color .25s}
+    .nav-back:hover{color:var(--accent)}
+    .nav-back svg{width:16px;height:16px}
+    @keyframes fadeIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+    .page{position:relative;z-index:1;max-width:900px;margin:0 auto;padding:6rem 2rem 5rem}
+    @media(max-width:600px){nav{padding:0 1.2rem}.page{padding:5.5rem 1.2rem 4rem}}
+
+    /* HEADER */
+    .profile-header{display:flex;align-items:center;gap:2rem;background:var(--glass);border:1px solid var(--border);border-radius:24px;padding:2rem 2.2rem;margin-bottom:2rem;backdrop-filter:blur(16px);animation:fadeIn .5s ease both}
+    @media(max-width:600px){.profile-header{flex-direction:column;text-align:center;gap:1.2rem;padding:1.5rem}}
+    .avatar{width:80px;height:80px;border-radius:50%;flex-shrink:0;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;font-family:'Cinzel',serif;font-size:2rem;font-weight:900;color:#fff;box-shadow:0 0 30px rgba(0,201,167,.35)}
+    .profile-info{flex:1}
+    .profile-name{font-family:'Cinzel',serif;font-size:1.6rem;font-weight:900;line-height:1.2;margin-bottom:.3rem}
+    .profile-email{font-size:.88rem;color:var(--muted);margin-bottom:.6rem}
+    .profile-badges{display:flex;flex-wrap:wrap;gap:.5rem}
+    .badge{font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;padding:.2rem .7rem;border-radius:999px;font-weight:700}
+    .badge-green{background:rgba(0,201,167,.1);border:1px solid rgba(0,201,167,.3);color:var(--accent)}
+    .badge-blue{background:rgba(0,119,255,.1);border:1px solid rgba(0,119,255,.3);color:#60a0ff}
+    .badge-gray{background:rgba(255,255,255,.05);border:1px solid var(--border);color:var(--muted)}
+    .logout-btn{padding:.55rem 1.3rem;background:rgba(255,77,109,.1);border:1px solid rgba(255,77,109,.3);border-radius:8px;color:var(--error);font-family:'Raleway',sans-serif;font-size:.8rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;transition:background .2s;flex-shrink:0;align-self:flex-start}
+    .logout-btn:hover{background:rgba(255,77,109,.2)}
+    @media(max-width:600px){.logout-btn{align-self:center}}
+
+    /* GRID */
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+    @media(max-width:620px){.grid{grid-template-columns:1fr}}
+    .card{background:var(--glass);border:1px solid var(--border);border-radius:20px;padding:1.6rem 1.8rem;backdrop-filter:blur(14px);animation:fadeIn .5s ease both}
+    .card-title{font-family:'Cinzel',serif;font-size:.8rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:1.2rem;display:flex;align-items:center;gap:.5rem}
+    .card-title::after{content:'';flex:1;height:1px;background:rgba(0,201,167,.2)}
+    .info-row{display:flex;justify-content:space-between;align-items:center;padding:.6rem 0;border-bottom:1px solid rgba(255,255,255,.04)}
+    .info-row:last-child{border-bottom:none}
+    .info-label{font-size:.78rem;color:var(--muted);letter-spacing:.04em}
+    .info-value{font-size:.88rem;font-weight:600;text-align:right;max-width:60%;word-break:break-word}
+    .stats-mini{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-bottom:1.2rem}
+    .stat-box{background:rgba(0,201,167,.05);border:1px solid rgba(0,201,167,.15);border-radius:12px;padding:.9rem 1rem;text-align:center}
+    .stat-num{font-family:'Cinzel',serif;font-size:1.6rem;font-weight:900;background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1;margin-bottom:.2rem}
+    .stat-label{font-size:.72rem;color:var(--muted);letter-spacing:.07em;text-transform:uppercase}
+    .curso-item{display:flex;align-items:center;gap:.8rem;padding:.6rem 0;border-bottom:1px solid rgba(255,255,255,.04)}
+    .curso-item:last-child{border-bottom:none}
+    .curso-dot{width:8px;height:8px;border-radius:50%;background:var(--accent);flex-shrink:0}
+    .curso-name{font-size:.85rem}
+    .empty-state{font-size:.83rem;color:var(--muted);text-align:center;padding:1rem 0}
+    .edit-btn{font-size:.75rem;padding:.25rem .7rem;border-radius:6px;background:rgba(0,201,167,.1);border:1px solid rgba(0,201,167,.3);color:var(--accent);font-family:'Raleway',sans-serif;font-weight:700;cursor:pointer;letter-spacing:.06em;transition:background .2s;flex-shrink:0}
+    .edit-btn:hover{background:rgba(0,201,167,.2)}
+
+    /* MODAL */
+    .modal-overlay{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.6);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:1.5rem}
+    .modal-overlay.open{display:flex}
+    .modal{background:#0b1628;border:1px solid var(--border);border-radius:20px;width:100%;max-width:420px;padding:2rem 1.8rem;position:relative;animation:fadeIn .3s ease both}
+    .modal-title{font-family:'Cinzel',serif;font-size:1.1rem;font-weight:700;margin-bottom:1.5rem}
+    .modal-close{position:absolute;top:1.2rem;right:1.2rem;background:none;border:none;color:var(--muted);font-size:1.2rem;cursor:pointer;transition:color .2s}
+    .modal-close:hover{color:var(--text)}
+    .field{display:flex;flex-direction:column;gap:.4rem;margin-bottom:1rem}
+    .field label{font-size:.76rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+    .field input,.field select{padding:.7rem 1rem;background:rgba(255,255,255,.06);border:1px solid var(--border);border-radius:10px;color:var(--text);font-family:'Raleway',sans-serif;font-size:.9rem;outline:none;transition:border-color .2s,box-shadow .2s;appearance:none;-webkit-appearance:none}
+    .field input:focus,.field select:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(0,201,167,.15)}
+    .field select option{background:#0b1628}
+    .pass-wrap{position:relative}
+    .pass-wrap input{width:100%;padding-right:2.8rem}
+    .pass-toggle{position:absolute;right:.8rem;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--muted);cursor:pointer;font-size:1rem;padding:0}
+    .modal-msg{padding:.6rem 1rem;border-radius:8px;font-size:.82rem;font-weight:600;margin-bottom:1rem;display:none}
+    .modal-msg.error{background:rgba(255,77,109,.12);border:1px solid rgba(255,77,109,.3);color:var(--error);display:block}
+    .modal-msg.success{background:rgba(0,201,167,.1);border:1px solid rgba(0,201,167,.3);color:var(--success);display:block}
+    .btn-save{width:100%;padding:.8rem;border:none;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;font-family:'Raleway',sans-serif;font-weight:700;font-size:.88rem;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;box-shadow:0 4px 20px rgba(0,201,167,.3);transition:transform .2s,box-shadow .2s;margin-top:.3rem}
+    .btn-save:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(0,201,167,.45)}
+    ::-webkit-scrollbar{width:5px}
+    ::-webkit-scrollbar-track{background:var(--bg)}
+    ::-webkit-scrollbar-thumb{background:rgba(0,201,167,.4);border-radius:3px}
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="academia-5.html" class="nav-logo">LogosAcademy</a>
+    <a href="academia-5.html" class="nav-back">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 12L6 8l4-4"/></svg>
+      Inicio
+    </a>
+  </nav>
+
+  <div class="page" id="page-content" style="display:none">
+    <div class="profile-header">
+      <div class="avatar" id="avatar-initials">?</div>
+      <div class="profile-info">
+        <div class="profile-name" id="display-name">—</div>
+        <div class="profile-email" id="display-email">—</div>
+        <div class="profile-badges">
+          <span class="badge badge-green">✓ Cuenta activa</span>
+          <span class="badge badge-blue" id="badge-ocupacion">—</span>
+          <span class="badge badge-gray" id="badge-pais">—</span>
+        </div>
+      </div>
+      <button class="logout-btn" onclick="doLogout()">⏻ Cerrar sesión</button>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <div class="card-title">👤 Datos personales</div>
+        <div class="info-row"><span class="info-label">Nombre completo</span><span class="info-value" id="info-nombre">—</span></div>
+        <div class="info-row">
+          <span class="info-label">Correo</span>
+          <div style="display:flex;align-items:center;gap:.5rem;">
+            <span class="info-value" id="info-email">—</span>
+            <button class="edit-btn" onclick="openModal('email')">Editar</button>
+          </div>
+        </div>
+        <div class="info-row">
+          <span class="info-label">Contraseña</span>
+          <div style="display:flex;align-items:center;gap:.5rem;">
+            <span class="info-value">••••••••</span>
+            <button class="edit-btn" onclick="openModal('pass')">Editar</button>
+          </div>
+        </div>
+        <div class="info-row">
+          <span class="info-label">País</span>
+          <div style="display:flex;align-items:center;gap:.5rem;">
+            <span class="info-value" id="info-pais">—</span>
+            <button class="edit-btn" onclick="openModal('pais')">Editar</button>
+          </div>
+        </div>
+        <div class="info-row">
+          <span class="info-label">Ocupación</span>
+          <div style="display:flex;align-items:center;gap:.5rem;">
+            <span class="info-value" id="info-ocupacion">—</span>
+            <button class="edit-btn" onclick="openModal('ocupacion')">Editar</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">📊 Mi actividad</div>
+        <div class="stats-mini">
+          <div class="stat-box"><div class="stat-num" id="stat-logins">0</div><div class="stat-label">Inicios de sesión</div></div>
+          <div class="stat-box"><div class="stat-num" id="stat-cursos">0</div><div class="stat-label">Cursos visitados</div></div>
+        </div>
+        <div class="info-row"><span class="info-label">Nivel educativo</span><span class="info-value" id="info-educacion">—</span></div>
+        <div class="info-row"><span class="info-label">Dispositivo</span><span class="info-value" id="info-dispositivo">—</span></div>
+        <div class="info-row"><span class="info-label">Miembro desde</span><span class="info-value" id="info-registro">—</span></div>
+        <div class="info-row"><span class="info-label">Último acceso</span><span class="info-value" id="info-lastlogin">—</span></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">📚 Cursos visitados</div>
+        <div id="cursos-list"><div class="empty-state">Aún no has visitado ningún curso.</div></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">🎯 Perfil de intereses</div>
+        <div class="info-row"><span class="info-label">Motivación</span><span class="info-value" id="info-motivacion">—</span></div>
+        <div class="info-row"><span class="info-label">Cómo nos conoció</span><span class="info-value" id="info-fuente">—</span></div>
+        <div class="info-row"><span class="info-label">Interés premium</span><span class="info-value" id="info-premium">—</span></div>
+        <div class="info-row"><span class="info-label">Edad</span><span class="info-value" id="info-edad">—</span></div>
+        <div class="info-row"><span class="info-label">Idioma</span><span class="info-value" id="info-idioma">—</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="no-session" style="display:none;position:relative;z-index:1;text-align:center;padding:10rem 2rem;">
+    <div style="font-size:3rem;margin-bottom:1rem;">🔒</div>
+    <div style="font-family:'Cinzel',serif;font-size:1.3rem;font-weight:700;margin-bottom:.8rem;">Acceso restringido</div>
+    <div style="color:var(--muted);font-size:.9rem;margin-bottom:2rem;">Necesitás iniciar sesión para ver tu perfil.</div>
+    <a href="login.html" style="padding:.8rem 2rem;background:linear-gradient(135deg,var(--accent),var(--accent2));border-radius:8px;color:#fff;font-weight:700;font-size:.9rem;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;">Iniciar sesión</a>
+  </div>
+
+  <div class="modal-overlay" id="modal-overlay" onclick="closeModalOutside(event)">
+    <div class="modal">
+      <button class="modal-close" onclick="closeModal()">✕</button>
+      <div class="modal-title" id="modal-title">Editar</div>
+      <div class="modal-msg" id="modal-msg"></div>
+      <div id="modal-body"></div>
+      <button class="btn-save" onclick="saveEdit()">Guardar cambios</button>
+    </div>
+  </div>
+
+  <script>
+    function getSession(){try{return JSON.parse(sessionStorage.getItem('logos_session'))}catch{return null}}
+    function getDB(){return JSON.parse(localStorage.getItem('logos_users')||'[]')}
+    function saveDB(u){localStorage.setItem('logos_users',JSON.stringify(u))}
+    function updateSession(u){const s={...u};delete s.pass;sessionStorage.setItem('logos_session',JSON.stringify(s))}
+    function doLogout(){sessionStorage.removeItem('logos_session');window.location.href='academia-5.html'}
+    function fmt(iso){if(!iso)return'—';return new Date(iso).toLocaleDateString('es-CR',{day:'2-digit',month:'long',year:'numeric'})}
+
+    function renderProfile(u){
+      const initials=((u.nombre?.[0]||'')+(u.apellido?.[0]||'')).toUpperCase();
+      document.getElementById('avatar-initials').textContent=initials||'?';
+      document.getElementById('display-name').textContent=`${u.nombre} ${u.apellido}`;
+      document.getElementById('display-email').textContent=u.email;
+      document.getElementById('badge-ocupacion').textContent=u.ocupacion||'Sin ocupación';
+      document.getElementById('badge-pais').textContent=u.pais||'Sin país';
+      document.getElementById('info-nombre').textContent=`${u.nombre} ${u.apellido}`;
+      document.getElementById('info-email').textContent=u.email;
+      document.getElementById('info-pais').textContent=u.pais||'—';
+      document.getElementById('info-ocupacion').textContent=u.ocupacion||'—';
+      document.getElementById('info-educacion').textContent=u.educacion||'—';
+      document.getElementById('info-dispositivo').textContent=u.dispositivo||'—';
+      document.getElementById('info-registro').textContent=fmt(u.fechaRegistro);
+      document.getElementById('info-lastlogin').textContent=fmt(u.lastLogin);
+      document.getElementById('stat-logins').textContent=u.loginCount||1;
+      document.getElementById('info-motivacion').textContent=u.motivacion||'—';
+      document.getElementById('info-fuente').textContent=u.fuente||'—';
+      document.getElementById('info-premium').textContent=u.premium||'—';
+      document.getElementById('info-edad').textContent=u.edad||'—';
+      document.getElementById('info-idioma').textContent=u.idioma||'—';
+      const cursos=u.cursosVisitados||[];
+      document.getElementById('stat-cursos').textContent=cursos.length;
+      const lista=document.getElementById('cursos-list');
+      lista.innerHTML=cursos.length?cursos.map(c=>`<div class="curso-item"><span class="curso-dot"></span><span class="curso-name">${c}</span></div>`).join(''):'<div class="empty-state">Aún no has visitado ningún curso.</div>';
+    }
+
+    let currentEditType='';
+    const PAISES=['Costa Rica','México','Colombia','Argentina','España','Chile','Perú','Venezuela','Ecuador','Guatemala','Honduras','El Salvador','Nicaragua','Panamá','Bolivia','Paraguay','Uruguay','Rep. Dominicana','Cuba','Puerto Rico','Otro'];
+    const OCUPACIONES=['Estudiante universitario','Estudiante secundaria','Docente / Educador','Profesional independiente','Empleado empresa privada','Empleado sector público','Empresario / Emprendedor','Investigador / Académico','Desempleado','Otro'];
+    const ALLOWED=['gmail.com','googlemail.com','hotmail.com','hotmail.es','hotmail.co.cr','outlook.com','outlook.es','live.com','live.es','msn.com','protonmail.com','proton.me','pm.me','icloud.com','me.com','mac.com','yahoo.com','yahoo.es'];
+
+    function openModal(type){
+      currentEditType=type;
+      const s=getSession();
+      document.getElementById('modal-msg').className='modal-msg';
+      document.getElementById('modal-msg').textContent='';
+      const titles={email:'Cambiar correo electrónico',pass:'Cambiar contraseña',pais:'Cambiar país',ocupacion:'Cambiar ocupación'};
+      document.getElementById('modal-title').textContent=titles[type];
+      let body='';
+      if(type==='email'){
+        body=`<div class="field"><label>Nuevo correo</label><input type="email" id="edit-email" value="${s.email}"/></div><div class="field"><label>Confirmar correo</label><input type="email" id="edit-email2" placeholder="Repite el correo"/></div>`;
+      }else if(type==='pass'){
+        body=`<div class="field"><label>Contraseña actual</label><div class="pass-wrap"><input type="password" id="edit-pass-current" placeholder="••••••••"/><button class="pass-toggle" onclick="tp('edit-pass-current',this)">👁</button></div></div><div class="field"><label>Nueva contraseña</label><div class="pass-wrap"><input type="password" id="edit-pass-new" placeholder="Mín. 8 caracteres"/><button class="pass-toggle" onclick="tp('edit-pass-new',this)">👁</button></div></div><div class="field"><label>Confirmar nueva contraseña</label><div class="pass-wrap"><input type="password" id="edit-pass-new2" placeholder="Repite la contraseña"/><button class="pass-toggle" onclick="tp('edit-pass-new2',this)">👁</button></div></div>`;
+      }else if(type==='pais'){
+        body=`<div class="field"><label>País</label><select id="edit-pais">${PAISES.map(p=>`<option ${p===s.pais?'selected':''}>${p}</option>`).join('')}</select></div>`;
+      }else if(type==='ocupacion'){
+        body=`<div class="field"><label>Ocupación</label><select id="edit-ocupacion">${OCUPACIONES.map(o=>`<option ${o===s.ocupacion?'selected':''}>${o}</option>`).join('')}</select></div>`;
+      }
+      document.getElementById('modal-body').innerHTML=body;
+      document.getElementById('modal-overlay').classList.add('open');
+    }
+
+    function closeModal(){document.getElementById('modal-overlay').classList.remove('open')}
+    function closeModalOutside(e){if(e.target===document.getElementById('modal-overlay'))closeModal()}
+    function tp(id,btn){const i=document.getElementById(id);i.type=i.type==='password'?'text':'password';btn.textContent=i.type==='password'?'👁':'🙈'}
+    function showModalMsg(t,type){const el=document.getElementById('modal-msg');el.textContent=t;el.className=`modal-msg ${type}`}
+
+    function saveEdit(){
+      const s=getSession();if(!s)return;
+      const users=getDB();const idx=users.findIndex(u=>u.email===s.email);
+      if(idx===-1)return showModalMsg('No se encontró tu cuenta.','error');
+
+      if(currentEditType==='email'){
+        const e1=document.getElementById('edit-email').value.trim();
+        const e2=document.getElementById('edit-email2').value.trim();
+        if(!e1||!e2)return showModalMsg('Completa ambos campos.','error');
+        if(e1!==e2)return showModalMsg('Los correos no coinciden.','error');
+        if(!/\S+@\S+\.\S+/.test(e1))return showModalMsg('Correo inválido.','error');
+        const domain=e1.split('@')[1]?.toLowerCase();
+        if(!ALLOWED.includes(domain))return showModalMsg('Solo se aceptan correos de Gmail, Hotmail, ProtonMail, iCloud o Yahoo.','error');
+        if(users.find((u,i)=>i!==idx&&u.email===e1))return showModalMsg('Ese correo ya está en uso.','error');
+        users[idx].email=e1;
+      }else if(currentEditType==='pass'){
+        const cur=document.getElementById('edit-pass-current').value;
+        const nw1=document.getElementById('edit-pass-new').value;
+        const nw2=document.getElementById('edit-pass-new2').value;
+        if(!cur||!nw1||!nw2)return showModalMsg('Completa todos los campos.','error');
+        if(users[idx].pass!==btoa(cur))return showModalMsg('La contraseña actual es incorrecta.','error');
+        if(nw1!==nw2)return showModalMsg('Las contraseñas nuevas no coinciden.','error');
+        if(nw1.length<8||!/[A-Z]/.test(nw1)||!/[0-9]/.test(nw1)||!/[^A-Za-z0-9]/.test(nw1))
+          return showModalMsg('La nueva contraseña debe tener mínimo 8 caracteres, una mayúscula, un número y un carácter especial.','error');
+        users[idx].pass=btoa(nw1);
+      }else if(currentEditType==='pais'){
+        users[idx].pais=document.getElementById('edit-pais').value;
+      }else if(currentEditType==='ocupacion'){
+        users[idx].ocupacion=document.getElementById('edit-ocupacion').value;
+      }
+
+      saveDB(users);updateSession(users[idx]);renderProfile(users[idx]);
+      showModalMsg('¡Cambios guardados correctamente!','success');
+      setTimeout(closeModal,1500);
+    }
+
+    const session=getSession();
+    if(!session){
+      document.getElementById('no-session').style.display='block';
+    }else{
+      document.getElementById('page-content').style.display='block';
+      const users=getDB();
+      const fullUser=users.find(u=>u.email===session.email)||session;
+      renderProfile(fullUser);
+    }
+  </script>
+</body>
+</html>

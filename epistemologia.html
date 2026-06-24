@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Epistemología — LogosAcademy</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Raleway:wght@300;400;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg-deep: #050a14; --accent: #00c9a7; --accent2: #0077ff;
+      --text: #e8edf5; --muted: #7a8ba0;
+      --glass-bg: rgba(255,255,255,0.05); --glass-border: rgba(255,255,255,0.12);
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Raleway', sans-serif; background: var(--bg-deep); color: var(--text); min-height: 100vh; overflow-x: hidden; }
+    body::before {
+      content: ''; position: fixed; inset: 0; z-index: 0; pointer-events: none;
+      background:
+        radial-gradient(ellipse 80% 60% at 20% 10%, rgba(0,119,255,0.18) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 50% at 80% 80%, rgba(0,201,167,0.15) 0%, transparent 60%),
+        radial-gradient(ellipse 40% 40% at 50% 40%, rgba(0,50,120,0.2) 0%, transparent 70%);
+      animation: bgPulse 10s ease-in-out infinite alternate;
+    }
+    @keyframes bgPulse { 0%{opacity:.8;transform:scale(1)} 100%{opacity:1;transform:scale(1.04)} }
+
+    .particles { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+    .particle { position: absolute; width: 2px; height: 2px; background: var(--accent); border-radius: 50%; opacity: 0; animation: float linear infinite; }
+    @keyframes float { 0%{transform:translateY(100vh) translateX(0);opacity:0} 10%{opacity:.6} 90%{opacity:.3} 100%{transform:translateY(-10vh) translateX(40px);opacity:0} }
+
+    nav { position: fixed; top:0; left:0; right:0; z-index:100; display:flex; align-items:center; justify-content:space-between; padding:0 3rem; height:68px; background:rgba(5,10,20,0.7); backdrop-filter:blur(18px); border-bottom:1px solid var(--glass-border); }
+    .nav-logo { font-family:'Cinzel',serif; font-size:1.3rem; font-weight:900; letter-spacing:.06em; background:linear-gradient(135deg,var(--accent),var(--accent2)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; text-decoration:none; }
+    .nav-back { display:flex; align-items:center; gap:.5rem; text-decoration:none; color:var(--muted); font-size:.85rem; font-weight:600; letter-spacing:.08em; text-transform:uppercase; transition:color .25s; }
+    .nav-back:hover { color:var(--accent); }
+    .nav-back svg { width:16px; height:16px; }
+
+    .breadcrumb { position:relative; z-index:1; padding:5.5rem 3rem 0; display:flex; align-items:center; gap:.5rem; font-size:.78rem; color:var(--muted); letter-spacing:.06em; }
+    .breadcrumb a { color:var(--muted); text-decoration:none; transition:color .2s; }
+    .breadcrumb a:hover { color:var(--accent); }
+    .breadcrumb span { color:var(--accent); }
+
+    .course-hero { position:relative; z-index:1; padding:2.5rem 3rem 4rem; max-width:1100px; margin:0 auto; display:grid; grid-template-columns:1fr 360px; gap:3rem; align-items:start; }
+
+    @media (max-width:820px) {
+      .course-hero, .course-content { grid-template-columns:1fr !important; padding:2rem 1.5rem 3rem !important; }
+      nav { padding:0 1.5rem; }
+      .breadcrumb { padding:5.5rem 1.5rem 0; }
+    }
+
+    .course-badge { display:inline-flex; align-items:center; gap:.5rem; padding:.3rem .9rem; border:1px solid rgba(0,201,167,.3); border-radius:999px; background:rgba(0,201,167,.08); font-size:.72rem; letter-spacing:.12em; text-transform:uppercase; color:var(--accent); margin-bottom:1.2rem; animation:fadeIn .6s ease both; }
+    .course-title { font-family:'Cinzel',serif; font-size:clamp(1.8rem,4vw,3rem); font-weight:900; line-height:1.15; letter-spacing:-.01em; margin-bottom:1rem; animation:fadeIn .7s .1s ease both; }
+    .course-title span { background:linear-gradient(135deg,var(--accent),var(--accent2)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+    .course-desc { font-size:1rem; color:var(--muted); line-height:1.85; margin-bottom:1.8rem; max-width:580px; animation:fadeIn .7s .2s ease both; }
+    .course-meta { display:flex; flex-wrap:wrap; gap:1rem; margin-bottom:2rem; animation:fadeIn .7s .25s ease both; }
+    .meta-item { display:flex; align-items:center; gap:.45rem; font-size:.82rem; color:var(--muted); }
+    .meta-item strong { color:var(--text); }
+    .meta-dot { width:4px; height:4px; border-radius:50%; background:var(--accent); }
+
+    .btn-primary { padding:.8rem 2.2rem; background:linear-gradient(135deg,var(--accent),var(--accent2)); border:none; border-radius:8px; color:#fff; font-family:'Raleway',sans-serif; font-weight:700; font-size:.9rem; letter-spacing:.06em; text-transform:uppercase; cursor:pointer; box-shadow:0 4px 24px rgba(0,201,167,.35); transition:transform .2s,box-shadow .2s; display:inline-block; text-decoration:none; animation:fadeIn .7s .3s ease both; }
+    .btn-primary:hover { transform:translateY(-2px); box-shadow:0 8px 32px rgba(0,201,167,.5); }
+
+    .course-sidebar { background:var(--glass-bg); border:1px solid var(--glass-border); border-radius:24px; backdrop-filter:blur(16px); padding:2rem 1.8rem; position:sticky; top:88px; animation:fadeIn .8s .2s ease both; }
+    .sidebar-icon { font-size:3.5rem; text-align:center; margin-bottom:1.2rem; animation:pulse 3s ease-in-out infinite; }
+    @keyframes pulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.08)} }
+    .sidebar-title { font-family:'Cinzel',serif; font-size:1rem; font-weight:700; margin-bottom:.4rem; text-align:center; }
+    .sidebar-sub { font-size:.8rem; color:var(--muted); text-align:center; margin-bottom:1.5rem; }
+    .sidebar-list { list-style:none; display:flex; flex-direction:column; gap:.7rem; margin-bottom:1.5rem; }
+    .sidebar-list li { display:flex; align-items:center; gap:.6rem; font-size:.83rem; color:var(--muted); }
+    .sidebar-list li strong { color:var(--text); }
+    .sidebar-list li::before { content:'✓'; color:var(--accent); font-weight:700; flex-shrink:0; }
+    .sidebar-free { text-align:center; font-size:.75rem; color:var(--muted); letter-spacing:.08em; text-transform:uppercase; padding-top:1rem; border-top:1px solid var(--glass-border); }
+    .sidebar-free strong { color:var(--accent); }
+
+    @keyframes fadeIn { from{opacity:0;transform:translateY(16px)} to{opacity:1;transform:translateY(0)} }
+
+    .divider { position:relative; z-index:1; max-width:1100px; margin:0 auto; border:none; border-top:1px solid var(--glass-border); }
+
+    .course-content { position:relative; z-index:1; max-width:1100px; margin:0 auto; padding:3.5rem 3rem 5rem; display:grid; grid-template-columns:1fr 360px; gap:3rem; }
+
+    .syllabus-title { font-family:'Cinzel',serif; font-size:1.4rem; font-weight:700; margin-bottom:.4rem; }
+    .syllabus-sub { color:var(--muted); font-size:.88rem; margin-bottom:2rem; }
+
+    .module { margin-bottom:1.2rem; border:1px solid var(--glass-border); border-radius:16px; overflow:hidden; background:var(--glass-bg); backdrop-filter:blur(12px); transition:border-color .25s; }
+    .module:hover { border-color:rgba(0,201,167,.3); }
+    .module-header { display:flex; align-items:center; justify-content:space-between; padding:1.1rem 1.4rem; cursor:pointer; user-select:none; }
+    .module-header-left { display:flex; align-items:center; gap:.9rem; }
+    .module-num { font-family:'Cinzel',serif; font-size:.75rem; font-weight:700; color:var(--accent); letter-spacing:.1em; background:rgba(0,201,167,.1); border:1px solid rgba(0,201,167,.25); border-radius:6px; padding:.15rem .5rem; }
+    .module-name { font-weight:700; font-size:.95rem; }
+    .module-lessons { font-size:.76rem; color:var(--muted); }
+    .module-chevron { transition:transform .3s; color:var(--muted); font-size:.85rem; flex-shrink:0; }
+    .module.open .module-chevron { transform:rotate(180deg); color:var(--accent); }
+    .module-body { display:none; border-top:1px solid var(--glass-border); }
+    .module.open .module-body { display:block; }
+
+    .lesson-item { display:flex; align-items:center; gap:.85rem; padding:.75rem 1.4rem; border-bottom:1px solid rgba(255,255,255,.04); cursor:pointer; transition:background .2s; }
+    .lesson-item:last-child { border-bottom:none; }
+    .lesson-item:hover { background:rgba(0,201,167,.05); }
+    .lesson-icon { font-size:1rem; flex-shrink:0; }
+    .lesson-name { font-size:.85rem; flex:1; }
+    .lesson-dur { font-size:.75rem; color:var(--muted); flex-shrink:0; }
+    .lesson-free { font-size:.68rem; letter-spacing:.08em; text-transform:uppercase; color:var(--accent); background:rgba(0,201,167,.1); border:1px solid rgba(0,201,167,.25); border-radius:4px; padding:.1rem .4rem; flex-shrink:0; }
+
+    /* DEBATES */
+    .debates-title { font-family:'Cinzel',serif; font-size:1.4rem; font-weight:700; margin-bottom:.4rem; margin-top:3rem; }
+    .debates-sub { color:var(--muted); font-size:.88rem; margin-bottom:2rem; }
+    .debate-grid { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+    .debate-card { background:var(--glass-bg); border:1px solid var(--glass-border); border-radius:14px; padding:1.2rem; backdrop-filter:blur(12px); transition:border-color .25s, transform .25s; }
+    .debate-card:hover { border-color:rgba(0,201,167,.35); transform:translateY(-3px); }
+    .debate-vs { display:flex; align-items:center; gap:.5rem; margin-bottom:.6rem; }
+    .debate-lado { font-size:.7rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; padding:.2rem .6rem; border-radius:4px; }
+    .lado-a { background:rgba(0,201,167,.12); color:var(--accent); border:1px solid rgba(0,201,167,.25); }
+    .lado-b { background:rgba(0,119,255,.12); color:#60a0ff; border:1px solid rgba(0,119,255,.25); }
+    .debate-vs-sep { font-size:.72rem; color:var(--muted); }
+    .debate-titulo { font-weight:700; font-size:.88rem; margin-bottom:.3rem; }
+    .debate-desc { font-size:.78rem; color:var(--muted); line-height:1.6; }
+
+    /* SIDE */
+    .side-section { margin-bottom:2rem; }
+    .side-section-title { font-family:'Cinzel',serif; font-size:.95rem; font-weight:700; margin-bottom:1rem; color:var(--text); }
+    .skills-list { display:flex; flex-wrap:wrap; gap:.5rem; }
+    .skill-tag { padding:.3rem .8rem; border-radius:999px; background:rgba(0,119,255,.1); border:1px solid rgba(0,119,255,.25); color:#60a0ff; font-size:.75rem; font-weight:600; letter-spacing:.07em; }
+    .resource-item { display:flex; align-items:center; gap:.7rem; padding:.6rem 0; border-bottom:1px solid rgba(255,255,255,.05); font-size:.83rem; }
+    .resource-item:last-child { border-bottom:none; }
+    .resource-icon { font-size:1.1rem; flex-shrink:0; }
+    .resource-name { flex:1; }
+    .resource-type { font-size:.72rem; color:var(--muted); }
+    .progress-bar-wrap { background:rgba(255,255,255,.07); border-radius:999px; height:6px; overflow:hidden; margin-top:.4rem; }
+    .progress-bar { height:100%; border-radius:999px; background:linear-gradient(90deg,var(--accent),var(--accent2)); width:0%; animation:grow 1.5s .5s ease forwards; }
+    @keyframes grow { to { width:var(--target); } }
+
+    footer { position:relative; z-index:1; text-align:center; padding:2rem; border-top:1px solid var(--glass-border); color:var(--muted); font-size:.8rem; letter-spacing:.06em; }
+    footer span { color:var(--accent); font-weight:700; }
+    ::-webkit-scrollbar { width:6px; }
+    ::-webkit-scrollbar-track { background:var(--bg-deep); }
+    ::-webkit-scrollbar-thumb { background:rgba(0,201,167,.4); border-radius:3px; }
+  </style>
+</head>
+<body>
+
+  <div class="particles" id="particles"></div>
+
+  <nav>
+    <a href="academia-5.html" class="nav-logo">LogosAcademy</a>
+    <a href="academia-5.html" class="nav-back">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 12L6 8l4-4"/></svg>
+      Volver a cursos
+    </a>
+  </nav>
+
+  <div class="breadcrumb">
+    <a href="academia-5.html">Inicio</a> &nbsp;/&nbsp;
+    <a href="academia-5.html#cursos">Cursos</a> &nbsp;/&nbsp;
+    <span>Epistemología</span>
+  </div>
+
+  <div class="course-hero">
+    <div class="course-hero-left">
+      <div class="course-badge">🔍 Fundacional · El conocimiento humano a examen</div>
+      <h1 class="course-title">Epistemo<span>logía</span></h1>
+      <p class="course-desc">
+        ¿Cómo sabemos lo que sabemos? ¿Puede haber certeza absoluta? ¿Qué distingue la opinión del conocimiento real?
+        La epistemología es la rama de la filosofía que examina el origen, los límites y la validez del conocimiento humano —
+        y sus respuestas afectan todo: desde la ciencia hasta la política y la vida cotidiana.
+      </p>
+      <div class="course-meta">
+        <div class="meta-item"><span>📚</span><strong>32 lecciones</strong></div>
+        <div class="meta-dot"></div>
+        <div class="meta-item"><span>⏱️</span><strong>~8 horas</strong> de contenido</div>
+        <div class="meta-dot"></div>
+        <div class="meta-item"><span>🌐</span>Español</div>
+        <div class="meta-dot"></div>
+        <div class="meta-item"><span>📅</span>A tu ritmo</div>
+      </div>
+      <a href="#modulos" class="btn-primary">Comenzar curso</a>
+    </div>
+
+    <div class="course-sidebar">
+      <div class="sidebar-icon">🔍</div>
+      <div class="sidebar-title">Epistemología</div>
+      <div class="sidebar-sub">El origen y los límites del conocimiento — gratis</div>
+      <ul class="sidebar-list">
+        <li><strong>32 lecciones</strong> en video y texto</li>
+        <li>8 grandes debates epistemológicos</li>
+        <li>De Descartes a Kuhn y Popper</li>
+        <li>Aplicaciones en ciencia y vida diaria</li>
+        <li>Certificado de finalización</li>
+        <li>Acceso de por vida</li>
+      </ul>
+      <a href="#modulos" class="btn-primary" style="display:block;text-align:center;margin-bottom:1rem;">Empezar ahora</a>
+      <div class="sidebar-free">Curso <strong>100% gratuito</strong> — sin registro requerido</div>
+    </div>
+  </div>
+
+  <hr class="divider" />
+
+  <div class="course-content" id="modulos">
+    <div>
+      <h2 class="syllabus-title">Contenido del curso</h2>
+      <p class="syllabus-sub">8 módulos · 32 lecciones · aprende a tu propio ritmo</p>
+
+      <!-- M01 -->
+      <div class="module open">
+        <div class="module-header" onclick="toggleModule(this)">
+          <div class="module-header-left"><span class="module-num">M01</span>
+            <div><div class="module-name">¿Qué es el conocimiento?</div><div class="module-lessons">3 lecciones · 38 min</div></div>
+          </div><span class="module-chevron">▼</span>
+        </div>
+        <div class="module-body">
+          <div class="lesson-item"><span class="lesson-icon">▶️</span><span class="lesson-name">Creencia, verdad y justificación: la definición clásica del conocimiento</span><span class="lesson-free">Gratis</span><span class="lesson-dur">13 min</span></div>
+          <div class="lesson-item"><span class="lesson-icon">▶️</span><span class="lesson-name">El problema de Gettier: cuando la definición clásica falla</span><span class="lesson-free">Gratis</span><span class="lesson-dur">12 min</span></div>
+          <div class="lesson-item"><span class="lesson-icon">✏️</span><span class="lesson-name">Reflexión: ¿qué cosas crees saber con certeza absoluta?</span><span class="lesson-dur">Actividad</span></div>
+        </div>
+      </div>
+
+      <!-- M02 -->
+      <div class="module">
+        <div class="module-header" onclick="toggleModule(this)">
+          <div class="module-header-left"><span class="module-num">M02</span>
+            <div><div class="module-name">Racionalismo vs. Empirismo</div><div class="module-lessons">4 lecciones · 55 min</div></div>
+          </div><span class="module-chevron">▼</span>
+        </div>
+        <div class="module-body">
+          <div class="lesson-item"><span class="lesson-icon">▶️</span><span class="lesson-name">Descartes y el racionalismo: la razón como fuente del conocimiento verdadero</span><span class="lesson-dur">14 min</span></div>
+          <div class="lesson-item"><span class="lesson-icon">▶️</span><span class="lesson-name">Locke y Hume: la mente como tabla rasa y el conocimiento por experiencia</span><span class="lesson-dur">14 min</span></div>
+          <div class="lesson-item"><span class="lesson-icon">▶️</span><span class="lesson-name">Kant: la síntesis crítica entre razón y experiencia</span><span class="lesson-dur">15 min</span></div>
+          <div class="lesson-item"><span class="lesson-icon">✏️</span><span class="lesson-name">Debate: ¿nacemos con ideas o todo lo aprendemos?</span><span class="lesson-dur">Actividad</span></div>
+        </div>
+      </div>
+
+      <!-- M03 -->
+      <div class="module">
+        <div class="module-header" onclick="toggleModule(this)">
+          <div class="module-header-left"><span class="module-num">M03</span>
+            <div><div class="module-name">El escepticismo y el problema de la certeza</div><div class="module-lessons">4 lecciones · 52 min</div></div>
+          </div><span class="module-chevron">▼</span>
+        </div>
+        <div class="module-body">
+          <div class="lesson-item"><span class="lesson-icon">▶️</span><span class="lesson-name">El escepticismo antiguo: Pirrón y la suspensión del juicio</span><span class="lesson-dur">13 min</span></div>
+          <div class="lesson-item"><span class="lesson-icon">▶️</span><span class="lesson-name">Descartes y la duda metódica: el genio maligno y el cogito</span><span class="lesson-dur">14 min</span></div>
+          <div class="lesson-item"><span class="lesson-icon">▶️</span><span class="lesson-name">¿Puedes probar que no estás soñando ahora mismo?</span><span class="lesson-dur">12 min</span></div>
+          <div class="lesson-item"><span class="lesson-icon">✏️</span><span class="lesson-name">El problema de la Matrix: ¿cómo distinguir realidad de simulación?</span><span class="lesson-dur">Reflexión</span></div>
+        </div>
+      </div>
+
+      <!-- M04 -->
+      <div class="module">
+        <div class="module-header" onclick="toggleModule(this)">
+          <div class="module-header-left"><span class="module-num">M04</span>
+            <div><div class="module-name">Verdad: correspondencia, coherencia y pragmatismo</div><div class="module-lessons">4 lecciones · 52 min</div></div>
+          </div><span class="module-chevron">▼</span>
+        </div>
+        <div class="module-body">
+          <div class="lesson-item"><span class="lesson-icon">▶️</span><span class="lesson-name">La teoría de la correspondencia: verdad como adecuación a la realidad</span><span class="lesson-dur">13 min</span></div>
+          <div class="lesson-item"><span class="lesson-icon">▶️</span><span class="lesson-name">La teoría de la coherencia: la verdad como sistema consistente</span><span class="lesson-dur">12 min</span></div>
+          <div class="lesson-item"><span class="lesson-icon">▶️</span><span class="lesson-name">El pragmatismo de James y Peirce: la verdad es lo que funciona</span><span class="lesson-dur">14 min</span></div>
+          <div class="lesson-item"><span class="lesson-icon">✏️</span><span class="lesson-name">Caso: posverdad y el colapso del consenso sobre hechos</span><span class="lesson-dur">Análisis</span></div>
+        </div>
+      </div>
+
+      <!-- M05 -->
+      <div class="module">
+        <div class="module-header" onclick="toggleModule(this)">
+          <div class="module-header-left"><span class="module-num">M05</span>
+            <div><div class="module-name">Epistemología de la ciencia: Popper y Kuhn</div><div class="module-lessons">4 lecciones · 56 min</div></div>
+          </div><span class="module-chevron">▼</span>
+        </div>
+        <div class="module-body">
+          <div class="lesson-item"><span class="lesson-icon">▶️</span><span class="lesson-name">Karl Popper: la falsabilidad como criterio de demarcación científica</span><span class="lesson-dur">15 min</span></div>
+          <div class="lesson-item"><span class="lesson-icon">▶️</span><span class="lesson-name">Thomas Kuhn: paradigmas, revoluciones científicas y ciencia normal</span><span class="lesson-dur">15 min</span></div>
+          <div class="lesson-item"><span class="lesson-icon">▶️</span><span class="lesson-name">Lakatos y Feyerabend: el anarquismo metodológico</span><span class="lesson-dur">13 min</span></div>
+          <div class="lesson-item"><span class="lesson-icon">✏️</span><span class="lesson-name">¿Es la astrología una ciencia? Aplica el criterio de Popper</span><span class="lesson-dur">Actividad</span></div>
+        </div>
+      </div>
+
+      <!-- M06 -->
+      <div class="module">
+        <div class="module-header" onclick="toggleModule(this)">
+          <div class="module-header-left"><span class="module-num">M06</span>
+            <div><div class="module-name">Percepción, memoria y los límites del conocimiento</div><div class="module-lessons">4 lecciones · 52 min</div></div>
+          </div><span class="module-chevron">▼</span>
+        </div>
+        <div class="module-body">
+          <div class="lesson-item"><span class="lesson-icon">▶️</span><span class="lesson-name">¿Cuánto podemos confiar en nuestros sentidos?</span><span class="lesson-dur">13 min</span></div>
+          <div class="lesson-item"><span class="lesson-icon">▶️</span><span class="lesson-name">Sesgos cognitivos: cómo el cerebro distorsiona lo que "sabemos"</span><span class="lesson-dur">14 min</span></div>
+          <div class="lesson-item"><span class="lesson-icon">▶️</span><span class="lesson-name">La memoria como construcción: por qué los recuerdos mienten</span><span class="lesson-dur">13 min</span></div>
+          <div class="lesson-item"><span class="lesson-icon">✏️</span><span class="lesson-name">Experimento mental: el caso de los testigos oculares en juicios</span><span class="lesson-dur">Reflexión</span></div>
+        </div>
+      </div>
+
+      <!-- M07 -->
+      <div class="module">
+        <div class="module-header" onclick="toggleModule(this)">
+          <div class="module-header-left"><span class="module-num">M07</span>
+            <div><div class="module-name">Epistemología social: conocimiento colectivo y testimonio</div><div class="module-lessons">4 lecciones · 50 min</div></div>
+          </div><span class="module-chevron">▼</span>
+        </div>
+        <div class="module-body">
+          <div class="lesson-item"><span class="lesson-icon">▶️</span><span class="lesson-name">¿Cuándo debemos creerle a otra persona? El problema del testimonio</span><span class="lesson-dur">13 min</span></div>
+          <div class="lesson-item"><span class="lesson-icon">▶️</span><span class="lesson-name">Injusticia epistémica: Miranda Fricker y quién tiene derecho a ser creído</span><span class="lesson-dur">14 min</span></div>
+          <div class="lesson-item"><span class="lesson-icon">▶️</span><span class="lesson-name">Las cámaras de eco digitales como problema epistemológico</span><span class="lesson-dur">12 min</span></div>
+          <div class="lesson-item"><span class="lesson-icon">✏️</span><span class="lesson-name">Análisis: ¿a quién le creemos en internet y por qué?</span><span class="lesson-dur">Debate</span></div>
+        </div>
+      </div>
+
+      <!-- M08 -->
+      <div class="module">
+        <div class="module-header" onclick="toggleModule(this)">
+          <div class="module-header-left"><span class="module-num">M08</span>
+            <div><div class="module-name">Relativismo, objetividad y el conocimiento hoy</div><div class="module-lessons">5 lecciones · 62 min</div></div>
+          </div><span class="module-chevron">▼</span>
+        </div>
+        <div class="module-body">
+          <div class="lesson-item"><span class="lesson-icon">▶️</span><span class="lesson-name">¿Existe la objetividad? El problema del punto de vista</span><span class="lesson-dur">13 min</span></div>
+          <div class="lesson-item"><span class="lesson-icon">▶️</span><span class="lesson-name">Relativismo epistémico: ¿todo conocimiento es culturalmente relativo?</span><span class="lesson-dur">14 min</span></div>
+          <div class="lesson-item"><span class="lesson-icon">▶️</span><span class="lesson-name">Epistemología feminista: el conocimiento situado de Donna Haraway</span><span class="lesson-dur">13 min</span></div>
+          <div class="lesson-item"><span class="lesson-icon">▶️</span><span class="lesson-name">Fake news, negacionismo científico y la crisis del conocimiento</span><span class="lesson-dur">13 min</span></div>
+          <div class="lesson-item"><span class="lesson-icon">✏️</span><span class="lesson-name">Proyecto final: análisis epistemológico de una creencia propia</span><span class="lesson-dur">Evaluación</span></div>
+        </div>
+      </div>
+
+      <!-- GRANDES DEBATES -->
+      <h2 class="debates-title">Grandes debates epistemológicos</h2>
+      <p class="debates-sub">Las tensiones que han definido la filosofía del conocimiento</p>
+      <div class="debate-grid">
+
+        <div class="debate-card">
+          <div class="debate-vs">
+            <span class="debate-lado lado-a">Racionalismo</span>
+            <span class="debate-vs-sep">vs</span>
+            <span class="debate-lado lado-b">Empirismo</span>
+          </div>
+          <div class="debate-titulo">¿De dónde viene el conocimiento?</div>
+          <div class="debate-desc">¿La razón pura (Descartes) o la experiencia sensorial (Locke, Hume)? Kant intentó reconciliarlos pero el debate sigue abierto.</div>
+        </div>
+
+        <div class="debate-card">
+          <div class="debate-vs">
+            <span class="debate-lado lado-a">Realismo</span>
+            <span class="debate-vs-sep">vs</span>
+            <span class="debate-lado lado-b">Idealismo</span>
+          </div>
+          <div class="debate-titulo">¿Existe el mundo independientemente de la mente?</div>
+          <div class="debate-desc">El realismo dice que sí. Berkeley sostuvo que todo lo que existe es percepción. ¿Cómo probarías que hay algo ahí afuera cuando no lo miras?</div>
+        </div>
+
+        <div class="debate-card">
+          <div class="debate-vs">
+            <span class="debate-lado lado-a">Internalismo</span>
+            <span class="debate-vs-sep">vs</span>
+            <span class="debate-lado lado-b">Externalismo</span>
+          </div>
+          <div class="debate-titulo">¿Qué justifica una creencia?</div>
+          <div class="debate-desc">¿La justificación depende solo de lo que tienes en tu cabeza, o también del mundo externo y el contexto social en que conoces?</div>
+        </div>
+
+        <div class="debate-card">
+          <div class="debate-vs">
+            <span class="debate-lado lado-a">Objetivismo</span>
+            <span class="debate-vs-sep">vs</span>
+            <span class="debate-lado lado-b">Relativismo</span>
+          </div>
+          <div class="debate-titulo">¿Hay verdades universales o todo depende del contexto?</div>
+          <div class="debate-desc">Si el conocimiento es siempre situado y cultural, ¿podemos hablar de ciencia objetiva? ¿O toda verdad es parcial y perspectiva?</div>
+        </div>
+
+        <div class="debate-card">
+          <div class="debate-vs">
+            <span class="debate-lado lado-a">Fundacionalismo</span>
+            <span class="debate-vs-sep">vs</span>
+            <span class="debate-lado lado-b">Coherentismo</span>
+          </div>
+          <div class="debate-titulo">¿Sobre qué se apoya el conocimiento?</div>
+          <div class="debate-desc">¿Hay creencias básicas e indudables que sostienen todo lo demás (Descartes), o el conocimiento es una red donde todo se apoya mutuamente?</div>
+        </div>
+
+        <div class="debate-card">
+          <div class="debate-vs">
+            <span class="debate-lado lado-a">Popper</span>
+            <span class="debate-vs-sep">vs</span>
+            <span class="debate-lado lado-b">Kuhn</span>
+          </div>
+          <div class="debate-titulo">¿Cómo avanza la ciencia?</div>
+          <div class="debate-desc">Popper: refutando hipótesis. Kuhn: a través de revoluciones que cambian el paradigma entero. Las implicaciones para cómo entendemos la ciencia son radicalmente distintas.</div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- RIGHT -->
+    <div>
+      <div class="side-section">
+        <div class="side-section-title">Lo que aprenderás</div>
+        <div class="skills-list">
+          <span class="skill-tag">Teoría del conocimiento</span>
+          <span class="skill-tag">Racionalismo</span>
+          <span class="skill-tag">Empirismo</span>
+          <span class="skill-tag">Escepticismo</span>
+          <span class="skill-tag">Filosofía de la ciencia</span>
+          <span class="skill-tag">Teorías de la verdad</span>
+          <span class="skill-tag">Sesgos cognitivos</span>
+          <span class="skill-tag">Epistemología social</span>
+          <span class="skill-tag">Relativismo</span>
+          <span class="skill-tag">Injusticia epistémica</span>
+        </div>
+      </div>
+
+      <div class="side-section" style="margin-top:2rem;">
+        <div class="side-section-title">Tu progreso</div>
+        <div style="font-size:.82rem;color:var(--muted);margin-bottom:.5rem;">0 de 32 lecciones completadas</div>
+        <div class="progress-bar-wrap"><div class="progress-bar" style="--target:0%"></div></div>
+        <div style="font-size:.75rem;color:var(--muted);margin-top:.5rem;">0% completado</div>
+      </div>
+
+      <div class="side-section" style="margin-top:2rem;background:var(--glass-bg);border:1px solid var(--glass-border);border-radius:16px;padding:1.4rem;backdrop-filter:blur(12px);">
+        <div class="side-section-title">Pensadores del curso</div>
+        <div style="display:flex;flex-direction:column;gap:.7rem;">
+          <div style="display:flex;align-items:center;gap:.7rem;font-size:.82rem;"><span style="font-size:1.1rem;">🕯️</span><div><strong>Descartes</strong> <span style="color:var(--muted)">— Duda metódica y cogito</span></div></div>
+          <div style="display:flex;align-items:center;gap:.7rem;font-size:.82rem;"><span style="font-size:1.1rem;">🌊</span><div><strong>David Hume</strong> <span style="color:var(--muted)">— El escepticismo empirista</span></div></div>
+          <div style="display:flex;align-items:center;gap:.7rem;font-size:.82rem;"><span style="font-size:1.1rem;">⚖️</span><div><strong>Immanuel Kant</strong> <span style="color:var(--muted)">— La síntesis crítica</span></div></div>
+          <div style="display:flex;align-items:center;gap:.7rem;font-size:.82rem;"><span style="font-size:1.1rem;">🔬</span><div><strong>Karl Popper</strong> <span style="color:var(--muted)">— Falsabilidad científica</span></div></div>
+          <div style="display:flex;align-items:center;gap:.7rem;font-size:.82rem;"><span style="font-size:1.1rem;">🌀</span><div><strong>Thomas Kuhn</strong> <span style="color:var(--muted)">— Paradigmas y revoluciones</span></div></div>
+          <div style="display:flex;align-items:center;gap:.7rem;font-size:.82rem;"><span style="font-size:1.1rem;">🗣️</span><div><strong>Miranda Fricker</strong> <span style="color:var(--muted)">— Injusticia epistémica</span></div></div>
+          <div style="display:flex;align-items:center;gap:.7rem;font-size:.82rem;"><span style="font-size:1.1rem;">🔭</span><div><strong>Donna Haraway</strong> <span style="color:var(--muted)">— Conocimiento situado</span></div></div>
+        </div>
+      </div>
+
+      <div class="side-section" style="margin-top:2rem;background:var(--glass-bg);border:1px solid var(--glass-border);border-radius:16px;padding:1.4rem;backdrop-filter:blur(12px);">
+        <div class="side-section-title">Recursos del curso</div>
+        <div class="resource-item"><span class="resource-icon">📑</span><span class="resource-name">Glosario epistemológico esencial</span><span class="resource-type">PDF</span></div>
+        <div class="resource-item"><span class="resource-icon">🗺️</span><span class="resource-name">Mapa de teorías del conocimiento</span><span class="resource-type">Imagen</span></div>
+        <div class="resource-item"><span class="resource-icon">📖</span><span class="resource-name">Fragmentos: Popper, Kuhn y Hume</span><span class="resource-type">PDF</span></div>
+        <div class="resource-item"><span class="resource-icon">✏️</span><span class="resource-name">Plantilla de análisis de creencias</span><span class="resource-type">PDF</span></div>
+      </div>
+
+      <div class="side-section" style="margin-top:2rem;background:linear-gradient(135deg,rgba(0,201,167,.08),rgba(0,119,255,.08));border:1px solid rgba(0,201,167,.2);border-radius:16px;padding:1.4rem;">
+        <div style="font-size:1.2rem;margin-bottom:.5rem;">💡</div>
+        <div style="font-size:.88rem;font-weight:700;margin-bottom:.4rem;">Tip de estudio</div>
+        <div style="font-size:.8rem;color:var(--muted);line-height:1.7;">
+          Aplica cada teoría a algo que crees firmemente. Pregúntate: ¿cómo lo sé? ¿Puedo justificarlo? ¿Podría estar equivocado? La epistemología no es abstracta — ocurre cada vez que afirmas algo.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>© 2025 <span>PhilosAcademy</span> — Conocimiento libre para todos &nbsp;|&nbsp; Contacto: hola@philosacademy.org</p>
+  </footer>
+
+  <script>
+    const container = document.getElementById('particles');
+    for (let i = 0; i < 35; i++) {
+      const p = document.createElement('div');
+      p.className = 'particle';
+      p.style.cssText = `left:${Math.random()*100}%;width:${Math.random()*3+1}px;height:${Math.random()*3+1}px;animation-duration:${Math.random()*18+12}s;animation-delay:${Math.random()*10}s;opacity:${Math.random()*.5+.1};background:${Math.random()>.5?'#00c9a7':'#0077ff'};`;
+      container.appendChild(p);
+    }
+    function toggleModule(header) {
+      header.closest('.module').classList.toggle('open');
+    }
+  </script>
+</body>
+</html>
